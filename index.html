@@ -1,0 +1,3077 @@
+﻿<!DOCTYPE html>
+<html lang="vi" data-type="product">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Áo đôi cá nhân hoá – T-shirt, Hoodie, Longsleeve, Sweater. Two Souls, One Vibe.">
+  <meta property="og:title" content="DUETTO — Two Souls, One Vibe">
+  <meta property="og:type" content="website">
+  <title>DUETTO — Two Souls, One Vibe</title>
+
+  <!-- Fonts: Syne (logo/nav) + Barlow Condensed (headings) + Barlow (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;1,300&family=Barlow+Condensed:wght@700;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+  /* ══════════════════════════════════════════════
+     DESIGN TOKENS
+  ══════════════════════════════════════════════ */
+  :root {
+    --ease:   cubic-bezier(0.16, 1, 0.3, 1);
+    --bg:     #F7F4EF;
+    --bg-alt: #EDEAE4;
+    --ink:    #0C0C0C;
+    --cream:  #F7F4EF;
+    --muted:  #6B6565;
+    --line:   rgba(12,12,12,0.09);
+    --gold:   #C8A86B;
+    --ann-h:  40px;
+    --nav-h:  64px;
+    --head:   104px;
+    --pad:    clamp(20px, 4vw, 64px);
+    --r:      3px;
+    /* Fonts */
+    --f-logo: 'Syne', sans-serif;           /* Logo + nav only */
+    --f-head: 'Barlow Condensed', sans-serif; /* Headings, prices, badges */
+    --f-body: 'Barlow', sans-serif;           /* Body, descriptions */
+  }
+
+  /* ══════════════════════════════════════════════
+     RESET
+  ══════════════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--f-body); background: var(--bg); color: var(--ink); overflow-x: hidden; padding-top: var(--head); }
+  img  { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a    { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  ul { list-style: none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01s !important; transition-duration: 0.01s !important; } }
+
+  /* ══════════════════════════════════════════════
+     IMAGE PLACEHOLDER (while IMG/ folder is empty)
+  ══════════════════════════════════════════════ */
+  .img-placeholder-box {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #ede9e3 0%, #e0dbd4 100%);
+    border: 1.5px dashed rgba(0,0,0,0.14);
+    width: 100%;
+  }
+  .img-placeholder-label {
+    font-family: 'Courier New', monospace;
+    font-size: 10.5px;
+    color: rgba(0,0,0,0.38);
+    text-align: center;
+    padding: 10px 8px;
+    word-break: break-all;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+  .img-placeholder-label::before {
+    content: '📁 ';
+  }
+
+  /* ══════════════════════════════════════════════
+     ANNOUNCEMENT BAR
+  ══════════════════════════════════════════════ */
+  .ann-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--ann-h);
+    background: var(--ink); color: var(--cream);
+    z-index: 10001;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .ann-track {
+    display: flex; align-items: center; gap: 48px;
+    width: max-content;
+    animation: annMarq 32s linear infinite;
+    font-family: var(--f-head);
+  }
+  .ann-bar:hover .ann-track { animation-play-state: paused; }
+  @keyframes annMarq { to { transform: translateX(-50%); } }
+  .ann-item {
+    font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .ann-sep { width: 3px; height: 3px; border-radius: 50%; background: rgba(247,244,239,0.3); flex-shrink: 0; }
+  .ann-pulse { color: var(--gold); animation: bfPulse 1.6s ease-in-out infinite; }
+  @keyframes bfPulse { 50% { opacity: 0.4; } }
+
+  /* ══════════════════════════════════════════════
+     HEADER / NAV
+  ══════════════════════════════════════════════ */
+  #site-header {
+    position: fixed; top: var(--ann-h); left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(247,244,239,0.97);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    z-index: 10000;
+    display: flex; align-items: center;
+    padding: 0 var(--pad); gap: 36px;
+  }
+
+  /* Logo – Syne only */
+  .nav-logo {
+    font-family: var(--f-logo);
+    font-size: 21px; font-weight: 800; letter-spacing: -0.015em;
+    flex-shrink: 0; transition: opacity 0.2s;
+  }
+  .nav-logo:hover { opacity: 0.5; }
+
+  /* Main Nav – Syne only */
+  .main-nav { flex: 1; }
+  .main-nav > ul { display: flex; gap: clamp(16px, 2.2vw, 32px); }
+  .main-nav > ul:hover > li > a:not(:hover) { opacity: 0.3; }
+  .main-nav > ul > li > a {
+    font-family: var(--f-logo);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition: background-size 0.45s var(--ease), opacity 0.35s var(--ease);
+    padding-bottom: 2px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .main-nav > ul > li > a:hover { background-size: 100% 1px; }
+  .nav-chevron { opacity: 0.5; transition: transform 0.3s var(--ease); }
+  .has-dd:hover .nav-chevron { transform: rotate(180deg); opacity: 1; }
+
+  /* ── MEGA DROPDOWN ── */
+  .has-dd { position: static; }
+  .nav-dd {
+    position: fixed;
+    top: var(--head);
+    left: 0; right: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 32px var(--pad) 36px;
+    display: none;
+    grid-template-columns: 1fr 1fr 1fr 240px;
+    gap: 40px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.07);
+    z-index: 9998;
+  }
+  .has-dd:hover .nav-dd { display: grid; }
+  .dd-col-label {
+    font-family: var(--f-head);
+    font-size: 10px; font-weight: 900;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .dd-col ul { display: flex; flex-direction: column; gap: 10px; }
+  .dd-col ul li a {
+    font-family: var(--f-head);
+    font-size: 15px; font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: opacity 0.2s, transform 0.2s var(--ease);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dd-col ul li a:hover { opacity: 0.5; transform: translateX(4px); }
+  .dd-visual {
+    border-radius: var(--r); overflow: hidden;
+    background: var(--bg-alt);
+    aspect-ratio: 4/3;
+    position: relative;
+  }
+  .dd-visual img { transition: transform 0.5s var(--ease); }
+  .dd-visual:hover img { transform: scale(1.05); }
+  .dd-visual-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    padding: 20px 16px 16px;
+    color: #fff;
+  }
+  .dd-visual-info span {
+    font-family: var(--f-head);
+    font-size: 13px; font-weight: 900;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    display: block; margin-bottom: 6px;
+  }
+  .dd-visual-info a {
+    font-family: var(--f-head);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    opacity: 0.75; transition: opacity 0.2s;
+    color: #fff;
+  }
+  .dd-visual-info a:hover { opacity: 1; }
+
+  /* Nav utilities – Syne */
+  .nav-utils { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+  .nav-utils > a {
+    font-family: var(--f-logo);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition: background-size 0.45s var(--ease), opacity 0.2s;
+    padding-bottom: 2px;
+  }
+  .nav-utils > a:hover { background-size: 100% 1px; }
+  .nav-cart-btn {
+    font-family: var(--f-logo);
+    background: var(--ink); color: var(--cream);
+    padding: 9px 18px; border-radius: var(--r);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.15s var(--ease), opacity 0.15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-cart-btn:hover { transform: translateY(-1px); opacity: 0.82; }
+  .nav-cart-btn:active { transform: translateY(0); }
+  #cart-count {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--gold); color: #000;
+    width: 18px; height: 18px; border-radius: 50%;
+    font-size: 10px; font-weight: 900;
+    line-height: 1;
+  }
+
+  /* Mobile hamburger */
+  .nav-menu-btn {
+    display: none; align-items: center; justify-content: center;
+    width: 40px; height: 40px; flex-shrink: 0; margin-left: auto;
+  }
+  .nav-menu-btn span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--ink); position: relative; transition: background 0.2s;
+  }
+  .nav-menu-btn span::before,
+  .nav-menu-btn span::after {
+    content: ''; position: absolute; left: 0;
+    width: 100%; height: 1.5px; background: var(--ink);
+    transition: transform 0.3s var(--ease);
+  }
+  .nav-menu-btn span::before { top: -7px; }
+  .nav-menu-btn span::after  { top: 7px; }
+  .nav-menu-btn[aria-expanded="true"] span { background: transparent; }
+  .nav-menu-btn[aria-expanded="true"] span::before { transform: rotate(45deg) translate(5px, 5px); }
+  .nav-menu-btn[aria-expanded="true"] span::after  { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* Mobile Drawer */
+  .mobile-drawer {
+    position: fixed; inset: 0; top: var(--head);
+    background: var(--bg); z-index: 9999;
+    padding: 24px var(--pad) 48px;
+    flex-direction: column; gap: 0;
+    overflow-y: auto; display: none;
+  }
+  .mobile-drawer.is-open { display: flex; }
+  .mobile-drawer a {
+    display: block; font-family: var(--f-logo);
+    font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+    transition: opacity 0.2s;
+  }
+  .mobile-drawer a:hover { opacity: 0.5; }
+  .mobile-drawer .drawer-sale { color: var(--gold); }
+  .mobile-drawer .drawer-cta {
+    margin-top: 28px;
+    background: var(--ink); color: var(--cream);
+    padding: 16px 24px; border-radius: var(--r);
+    font-size: 14px; text-align: center; border-bottom: none;
+  }
+
+  /* ══════════════════════════════════════════════
+     HERO
+  ══════════════════════════════════════════════ */
+  .hero {
+    position: relative; width: 100%;
+    height: calc(100vh - var(--head)); min-height: 560px;
+    overflow: hidden; background: #111;
+  }
+  .hd-slide {
+    position: absolute; inset: 0;
+    opacity: 0; visibility: hidden;
+    transition: opacity 1.1s var(--ease), visibility 0s linear 1.1s;
+  }
+  .hd-slide.is-active { opacity: 1; visibility: visible; transition: opacity 1.1s var(--ease), visibility 0s; }
+  .hd-slide > img { transform: scale(1.07); transition: transform 7s linear; }
+  .hd-slide.is-active > img { transform: scale(1); }
+  .hd-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.42) 60%, rgba(0,0,0,0.68) 100%);
+  }
+  .hd-slide-content {
+    position: absolute;
+    bottom: clamp(72px, 10vh, 110px);
+    left: var(--pad); right: var(--pad);
+    color: #fff; max-width: 760px;
+    pointer-events: none; opacity: 0;
+    transition: opacity 0.6s var(--ease) 0.5s;
+  }
+  .hd-slide.is-active .hd-slide-content { pointer-events: auto; opacity: 1; }
+  .hero-eyebrow {
+    font-family: var(--f-head);
+    font-size: 11px; font-weight: 900;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    opacity: 0.6; margin-bottom: 16px;
+  }
+  .hd-slide-content h1 {
+    font-family: var(--f-head);
+    font-size: clamp(44px, 6.5vw, 96px);
+    font-weight: 900; line-height: 0.95;
+    letter-spacing: -0.01em; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero-sub {
+    font-family: var(--f-body);
+    font-size: clamp(14px, 1.1vw, 16px);
+    font-weight: 300; line-height: 1.65;
+    font-style: italic; opacity: 0.8;
+    max-width: 400px; margin-bottom: 32px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; color: var(--ink);
+    padding: 14px 30px; border-radius: var(--r);
+    font-family: var(--f-head);
+    font-size: 13px; font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: transform 0.15s var(--ease), opacity 0.15s;
+    cursor: pointer; border: none;
+  }
+  .hero-cta svg { transition: transform 0.3s var(--ease); }
+  .hero-cta:hover { transform: translateY(-2px); opacity: 0.88; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+  .hero-cta:active { transform: translateY(0); }
+
+  /* Progress bars */
+  .hd-hero-bars {
+    position: absolute;
+    bottom: clamp(28px, 4vh, 44px);
+    left: var(--pad); right: var(--pad);
+    display: flex; gap: 8px;
+  }
+  .hd-hero-bar {
+    flex: 1; height: 2px; background: rgba(255,255,255,0.22);
+    border-radius: 2px; overflow: hidden; cursor: pointer;
+  }
+  .hd-hero-bar i { display: block; height: 100%; width: 0; background: #fff; }
+  .hd-hero-bar.is-done i { width: 100%; }
+  .hd-hero-bar.is-active i { animation: hdBar 6s linear forwards; }
+  .hero.is-paused .hd-hero-bar.is-active i { animation-play-state: paused; }
+  @keyframes hdBar { from { width: 0; } to { width: 100%; } }
+
+  /* ══════════════════════════════════════════════
+     MARQUEE
+  ══════════════════════════════════════════════ */
+  .hd-marquee {
+    background: var(--ink); color: var(--cream);
+    height: 50px; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hd-marquee-track {
+    display: flex; align-items: center;
+    gap: clamp(20px, 2.6vw, 44px);
+    width: max-content;
+    animation: hdMarq 38s linear infinite;
+  }
+  .hd-marquee:hover .hd-marquee-track { animation-play-state: paused; }
+  @keyframes hdMarq { to { transform: translateX(-50%); } }
+  .hd-marquee-item {
+    font-family: var(--f-head);
+    font-size: 12px; font-weight: 900;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .hd-marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(247,244,239,0.3); flex-shrink: 0; }
+
+  /* ══════════════════════════════════════════════
+     LAYOUT HELPERS
+  ══════════════════════════════════════════════ */
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 var(--pad); }
+  section { padding: clamp(64px, 8vw, 108px) 0; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: clamp(32px, 4vw, 52px); }
+  .section-head h2 {
+    font-family: var(--f-head);
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 900; letter-spacing: -0.01em;
+    line-height: 1.0; text-transform: uppercase;
+    color: #0C0C0C;
+  }
+  .hd-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--f-head);
+    font-size: 12px; font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: #0C0C0C;
+    border-bottom: 1px solid currentColor; padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .hd-link svg { transition: transform 0.3s var(--ease); }
+  .hd-link:hover svg { transform: translateX(4px); }
+  .hd-link:hover { opacity: 0.5; }
+
+  /* ══════════════════════════════════════════════
+     FEATURED CATEGORIES – SWING
+  ══════════════════════════════════════════════ */
+  .cats-section { background: var(--bg); }
+  .hd-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .hd-rail-swing { transform-origin: 50% 0; animation: hdRailIn 1.1s var(--ease) both; }
+  .hd-rail-item:nth-child(1) .hd-rail-swing { animation-delay: 0ms; }
+  .hd-rail-item:nth-child(2) .hd-rail-swing { animation-delay: 60ms; }
+  .hd-rail-item:nth-child(3) .hd-rail-swing { animation-delay: 120ms; }
+  .hd-rail-item:nth-child(4) .hd-rail-swing { animation-delay: 180ms; }
+  @keyframes hdRailIn {
+    0%   { opacity: 0; transform: translateX(120px) rotate(-9deg); }
+    55%  { opacity: 1; transform: translateX(0) rotate(4deg); }
+    78%  { transform: rotate(-1.6deg); }
+    100% { transform: none; }
+  }
+  .hd-rail-item:hover .hd-rail-swing { animation: hdRailSway 1.3s cubic-bezier(0.3,0.6,0.3,1) both; }
+  @keyframes hdRailSway {
+    0%   { transform: rotate(0); }
+    22%  { transform: rotate(3.2deg); }
+    52%  { transform: rotate(-1.8deg); }
+    78%  { transform: rotate(0.7deg); }
+    100% { transform: none; }
+  }
+  .hd-cat { display: block; border-radius: var(--r); overflow: hidden; background: var(--bg-alt); transition: box-shadow 0.3s var(--ease); }
+  .hd-cat:hover { box-shadow: 0 10px 36px rgba(0,0,0,0.1); }
+  .hd-cat-media { aspect-ratio: 3/4; overflow: hidden; background: var(--bg-alt); width: 100%; height: auto !important; }
+  .hd-cat-media img { transition: transform 0.65s var(--ease); }
+  .hd-cat:hover .hd-cat-media img { transform: scale(1.08); }
+  .hd-cat-info {
+    padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
+    background: #fff; border-top: 1px solid var(--line);
+  }
+  .hd-cat-name { font-family: var(--f-head); font-size: 15px; font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; }
+  .hd-cat-cta { display: flex; align-items: center; gap: 5px; font-family: var(--f-head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .hd-cat-cta svg { transition: transform 0.3s var(--ease); }
+  .hd-cat:hover .hd-cat-cta { color: var(--ink); }
+  .hd-cat:hover .hd-cat-cta svg { transform: translateX(6px); }
+
+  /* ══════════════════════════════════════════════
+     PRODUCT GRID
+  ══════════════════════════════════════════════ */
+  .products-section { background: var(--bg-alt); }
+  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .products-grid.hidden-extra .pro-loop:nth-child(n+5) { display: none; }
+  .pro-loop { position: relative; display: flex; flex-direction: column; }
+  .product-img {
+    aspect-ratio: 3/4; overflow: hidden;
+    background: #E0DCD5; border-radius: var(--r); position: relative;
+    width: 100%; height: auto !important; flex-shrink: 0;
+  }
+  .product-img > img { transition: transform 0.55s var(--ease); }
+  .pro-loop:hover .product-img > img { transform: scale(1.04); }
+  .btn-add {
+    position: absolute; bottom: 10px; left: 10px; right: 10px;
+    background: var(--ink); color: var(--cream);
+    padding: 11px; border-radius: var(--r);
+    font-family: var(--f-head);
+    font-size: 12px; font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-align: center;
+    opacity: 0; transform: translateY(5px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    cursor: pointer;
+  }
+  .pro-loop:hover .btn-add, .btn-add:focus-visible { opacity: 1; transform: none; }
+  .btn-add:hover { opacity: 0.85; }
+  .btn-add:active { transform: scale(0.98); }
+  .pro-info { padding: 13px 2px 0; }
+  .pro-badge {
+    display: inline-block; background: var(--ink); color: var(--cream);
+    font-family: var(--f-head); font-size: 9.5px; font-weight: 900;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 2px; margin-bottom: 6px;
+  }
+  .pro-badge.badge-hot { background: #C0392B; }
+  .pro-name {
+    font-family: var(--f-head); font-size: 15px; font-weight: 700;
+    letter-spacing: 0.01em; margin-bottom: 5px;
+    color: #0C0C0C;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pro-price { font-family: var(--f-body); font-size: 13.5px; color: #3a3a3a; }
+  .pro-price .price-new { color: #0C0C0C; font-weight: 600; }
+  .show-more-wrap { text-align: center; margin-top: 40px; }
+  .btn-show-more {
+    font-family: var(--f-head);
+    font-size: 13px; font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1.5px solid var(--ink); padding: 13px 36px;
+    border-radius: var(--r); background: transparent; color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s var(--ease);
+  }
+  .btn-show-more:hover { background: var(--ink); color: var(--cream); transform: translateY(-1px); }
+  .btn-show-more:active { transform: translateY(0); }
+
+  /* ══════════════════════════════════════════════
+     SHOP THE LOOK
+  ══════════════════════════════════════════════ */
+  .look-section { background: var(--ink); color: var(--cream); overflow: hidden; }
+  .look-section .section-head h2 { color: var(--cream); }
+  .look-section .hd-link { color: var(--cream); border-color: var(--cream); }
+  .look-layout { display: grid; grid-template-columns: 1fr 400px; gap: clamp(36px, 5vw, 72px); align-items: start; }
+  .look-visual { border-radius: var(--r); overflow: hidden; background: #1a1a1a; aspect-ratio: 4/3; position: sticky; top: calc(var(--head) + 20px); }
+  .look-visual img { transition: transform 0.65s var(--ease); }
+  .look-visual:hover img { transform: scale(1.03); }
+  .sl-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 0; border-bottom: 1px solid rgba(247,244,239,0.1);
+    animation: slIn 0.6s var(--ease) both; transition: opacity 0.2s;
+    cursor: default;
+  }
+  .sl-item:nth-child(1) { animation-delay: 0ms; }
+  .sl-item:nth-child(2) { animation-delay: 70ms; }
+  .sl-item:nth-child(3) { animation-delay: 140ms; }
+  .sl-item:nth-child(4) { animation-delay: 210ms; }
+  @keyframes slIn { from { opacity:0; transform:translateY(12px); filter:blur(4px); } to { opacity:1; transform:none; filter:none; } }
+  .sl-thumb { width: 60px; height: 76px; border-radius: 2px; overflow: hidden; background: #2a2a2a; flex-shrink: 0; }
+  .sl-info { flex: 1; min-width: 0; }
+  .sl-name { font-family: var(--f-head); font-size: 15px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sl-price { font-family: var(--f-body); font-size: 13px; opacity: 0.5; }
+  .sl-add {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(247,244,239,0.25);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s var(--ease);
+    background: none;
+  }
+  .sl-add svg { stroke: var(--cream); transition: stroke 0.2s; }
+  .sl-add:hover { background: var(--cream); border-color: var(--cream); transform: scale(1.1); }
+  .sl-add:hover svg { stroke: var(--ink); }
+  .sl-add:active { transform: scale(0.95); }
+
+  /* ══════════════════════════════════════════════
+     BRAND STORY
+  ══════════════════════════════════════════════ */
+  .story-layout { display: grid; grid-template-columns: 480px 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .story-visual { aspect-ratio: 4/5; border-radius: var(--r); overflow: hidden; background: var(--bg-alt); }
+  .story-visual img { transition: transform 0.8s var(--ease); }
+  .story-visual:hover img { transform: scale(1.03); }
+  .story-text h2 {
+    font-family: var(--f-head);
+    font-size: clamp(34px, 3.6vw, 58px);
+    font-weight: 900; letter-spacing: -0.01em;
+    line-height: 1.0; text-transform: uppercase; margin-bottom: 22px;
+  }
+  .story-text p { font-family: var(--f-body); font-size: 15px; line-height: 1.78; color: var(--muted); margin-bottom: 14px; }
+  .story-facts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin: 32px 0; padding: 28px 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .fact-num { font-family: var(--f-head); font-size: 36px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; margin-bottom: 3px; }
+  .fact-label { font-family: var(--f-body); font-size: 13px; color: var(--muted); }
+
+  /* ══════════════════════════════════════════════
+     TRUST BAND
+  ══════════════════════════════════════════════ */
+  .trust-band { background: var(--bg-alt); padding: 48px 0; }
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .trust-item { display: flex; align-items: flex-start; gap: 16px; }
+  .trust-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .trust-icon svg { stroke: var(--cream); }
+  .trust-text h4 { font-family: var(--f-head); font-size: 15px; font-weight: 900; letter-spacing: 0.01em; margin-bottom: 3px; text-transform: uppercase; }
+  .trust-text p  { font-family: var(--f-body); font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ══════════════════════════════════════════════
+     INSTAGRAM MARQUEE
+  ══════════════════════════════════════════════ */
+  .ig-section { padding: 56px 0 64px; overflow: hidden; }
+  .ig-label { text-align: center; margin-bottom: 28px; font-family: var(--f-head); font-size: 11px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .hd-ig { overflow: hidden; }
+  .hd-ig-run { display: flex; gap: 10px; width: max-content; animation: hdIgSlide 80s linear infinite; will-change: transform; }
+  .hd-ig:hover .hd-ig-run { animation-play-state: paused; }
+  @keyframes hdIgSlide { to { transform: translate3d(-50%, 0, 0); } }
+  .ig-photo { width: 220px; height: 220px; border-radius: var(--r); overflow: hidden; flex-shrink: 0; background: var(--bg-alt); }
+  .ig-photo img { transition: transform 0.3s var(--ease); }
+  .ig-photo:hover img { transform: scale(1.05); }
+
+  /* ══════════════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════════════ */
+  footer { background: var(--ink); color: var(--cream); padding: clamp(56px, 7vw, 88px) 0 36px; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    padding-bottom: clamp(44px, 5vw, 64px);
+    border-bottom: 1px solid rgba(247,244,239,0.1);
+  }
+  .footer-logo { font-family: var(--f-logo); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .footer-brand p { font-family: var(--f-body); font-size: 14px; line-height: 1.65; opacity: 0.4; max-width: 270px; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 12px; }
+  .footer-social a {
+    width: 36px; height: 36px; border: 1px solid rgba(247,244,239,0.18); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, opacity 0.2s;
+  }
+  .footer-social a:hover { border-color: var(--cream); opacity: 0.65; }
+  .footer-col h4 { font-family: var(--f-head); font-size: 10.5px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.35; margin-bottom: 18px; }
+  .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { font-family: var(--f-body); font-size: 14px; opacity: 0.6; transition: opacity 0.2s; display: block; }
+  .footer-col ul li a:hover { opacity: 1; }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; font-family: var(--f-body); font-size: 12px; opacity: 0.28; flex-wrap: wrap; gap: 8px; }
+
+  /* ══════════════════════════════════════════════
+     CART TOAST
+  ══════════════════════════════════════════════ */
+  .cart-toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--ink); color: var(--cream);
+    padding: 14px 20px; border-radius: var(--r);
+    font-family: var(--f-head); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.03em; z-index: 99999;
+    transform: translateY(20px); opacity: 0;
+    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+    max-width: 320px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cart-toast.show { transform: none; opacity: 1; }
+  .cart-toast-icon { font-size: 16px; }
+
+  /* ══════════════════════════════════════════════
+     MINI CART DRAWER
+  ══════════════════════════════════════════════ */
+  .cart-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    z-index: 20000; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+  }
+  .cart-backdrop.open { opacity: 1; pointer-events: auto; }
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(380px, 95vw);
+    background: #fff;
+    z-index: 20001;
+    transform: translateX(100%);
+    transition: transform 0.4s var(--ease);
+    display: flex; flex-direction: column;
+  }
+  .cart-drawer.open { transform: none; }
+  .cart-drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--line);
+  }
+  .cart-drawer-title { font-family: var(--f-head); font-size: 18px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+  .cart-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background 0.2s;
+    font-size: 18px; color: var(--muted);
+    background: none; border: none;
+  }
+  .cart-close:hover { background: var(--bg-alt); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 12px; color: var(--muted); }
+  .cart-empty-icon { font-size: 40px; opacity: 0.3; }
+  .cart-empty p { font-family: var(--f-body); font-size: 14px; }
+  .cart-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cart-item-img { width: 56px; height: 72px; border-radius: 2px; overflow: hidden; background: var(--bg-alt); flex-shrink: 0; }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-name { font-family: var(--f-head); font-size: 14px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-item-price { font-family: var(--f-body); font-size: 13px; color: var(--muted); }
+  .cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .cart-qty-btn {
+    width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer; background: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .cart-qty-btn:hover { background: var(--bg-alt); border-color: var(--muted); }
+  .cart-item-remove { color: var(--muted); font-size: 11px; cursor: pointer; background: none; border: none; font-family: var(--f-body); transition: color 0.2s; margin-left: auto; }
+  .cart-item-remove:hover { color: var(--ink); }
+  .cart-footer { padding: 20px 24px; border-top: 1px solid var(--line); }
+  .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .cart-total-label { font-family: var(--f-head); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .cart-total-amount { font-family: var(--f-head); font-size: 20px; font-weight: 900; }
+  .btn-checkout {
+    width: 100%; background: var(--ink); color: var(--cream);
+    padding: 15px; border-radius: var(--r);
+    font-family: var(--f-head); font-size: 13px; font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; border: none;
+    transition: opacity 0.2s, transform 0.15s var(--ease);
+  }
+  .btn-checkout:hover { opacity: 0.82; transform: translateY(-1px); }
+  .btn-checkout:active { transform: translateY(0); }
+
+  /* ══════════════════════════════════════════════
+     MODAL (generic)
+  ══════════════════════════════════════════════ */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 30000; display: none; align-items: center; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: #fff; border-radius: 4px; padding: 36px; max-width: 400px; width: 90%; text-align: center; }
+  .modal-title { font-family: var(--f-head); font-size: 22px; font-weight: 900; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 12px; }
+  .modal-body { font-family: var(--f-body); font-size: 14px; line-height: 1.65; color: var(--muted); margin-bottom: 24px; }
+  .modal-close { background: var(--ink); color: var(--cream); padding: 11px 28px; border-radius: var(--r); font-family: var(--f-head); font-size: 12px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border: none; transition: opacity 0.2s; }
+  .modal-close:hover { opacity: 0.75; }
+
+  /* ══════════════════════════════════════════════
+     COLLECTION VIEW & HADES-STYLE CATALOG
+  ══════════════════════════════════════════════ */
+  .collection-view {
+    min-height: 80vh;
+    padding-bottom: 80px;
+    background: var(--bg);
+    animation: fadeIn 0.3s var(--ease);
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .col-bar-wrap {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .col-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .col-breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--f-body); font-size: 13px; color: var(--muted);
+  }
+  .col-breadcrumb a { color: var(--ink); transition: color 0.2s; }
+  .col-breadcrumb a:hover { color: var(--gold); text-decoration: underline; }
+  .col-bc-sep { opacity: 0.4; }
+  .col-bc-current { color: var(--ink); font-weight: 600; }
+  .btn-back-home {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--f-head); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink); background: #fff;
+    padding: 8px 16px; border-radius: var(--r);
+    border: 1px solid var(--line); cursor: pointer;
+    transition: all 0.2s var(--ease);
+  }
+  .btn-back-home:hover {
+    background: var(--ink); color: var(--cream);
+    transform: translateX(-2px);
+  }
+
+  /* Collection Hero */
+  .col-hero {
+    background: #0C0C0C; color: var(--cream);
+    padding: clamp(36px, 5vw, 64px) 0;
+    position: relative; overflow: hidden;
+  }
+  .col-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(200, 168, 107, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .col-hero-inner {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 32px; flex-wrap: wrap; position: relative; z-index: 1;
+  }
+  .col-hero-content { max-width: 720px; }
+  .col-hero-badge {
+    display: inline-block;
+    font-family: var(--f-head); font-size: 11px; font-weight: 900;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .col-hero-title {
+    font-family: var(--f-head);
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 900; letter-spacing: -0.01em;
+    line-height: 0.95; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .col-hero-desc {
+    font-family: var(--f-body); font-size: 15px; line-height: 1.6;
+    color: rgba(247,244,239,0.75); max-width: 600px;
+  }
+  .col-hero-stats {
+    display: flex; gap: 24px; flex-shrink: 0;
+  }
+  .col-stat-item {
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding-left: 18px; border-left: 2px solid rgba(247,244,239,0.18);
+  }
+  .col-stat-num {
+    font-family: var(--f-head); font-size: 28px; font-weight: 900;
+    line-height: 1; color: var(--gold);
+  }
+  .col-stat-lbl {
+    font-family: var(--f-head); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(247,244,239,0.5); margin-top: 4px;
+  }
+
+  /* Quick Category Nav Tabs */
+  .col-tabs-bar {
+    background: #fff; border-bottom: 1px solid var(--line);
+    position: sticky; top: var(--head); z-index: 900;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+  }
+  .col-tabs-scroll {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px var(--pad); overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .col-tabs-scroll::-webkit-scrollbar { display: none; }
+  .col-tab-pill {
+    white-space: nowrap; flex-shrink: 0;
+    font-family: var(--f-head); font-size: 12.5px; font-weight: 900;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 9px 20px; border-radius: 99px;
+    border: 1.5px solid var(--line); background: transparent; color: var(--ink);
+    cursor: pointer; transition: all 0.2s var(--ease);
+  }
+  .col-tab-pill:hover {
+    border-color: var(--ink); background: var(--bg-alt);
+  }
+  .col-tab-pill.is-active {
+    background: var(--ink); color: var(--cream); border-color: var(--ink);
+  }
+
+  /* Filter Toolbar */
+  .col-filter-section {
+    padding-top: 32px;
+  }
+  .col-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap; margin-bottom: 24px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--line);
+  }
+  .col-filters-left {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .col-filter-group {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .col-filter-group label {
+    font-family: var(--f-head); font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .col-filter-group select {
+    font-family: var(--f-body); font-size: 13px; font-weight: 500;
+    padding: 7px 12px; border-radius: var(--r);
+    border: 1px solid rgba(12,12,12,0.18); background: #fff; color: var(--ink);
+    cursor: pointer; outline: none; transition: border-color 0.2s;
+  }
+  .col-filter-group select:focus {
+    border-color: var(--ink);
+  }
+  .col-filters-right {
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .col-item-counter {
+    font-family: var(--f-body); font-size: 13px; color: var(--muted);
+  }
+
+  /* Collection Products Grid */
+  .col-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(16px, 2.5vw, 28px);
+  }
+  .col-card {
+    background: #fff; border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(12,12,12,0.06);
+    display: flex; flex-direction: column;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .col-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(12,12,12,0.08);
+  }
+  .col-card-media {
+    position: relative; aspect-ratio: 3/4; overflow: hidden;
+    background: #E0DCD5; flex-shrink: 0;
+  }
+  .col-card-media img {
+    transition: transform 0.55s var(--ease);
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .col-card:hover .col-card-media img {
+    transform: scale(1.05);
+  }
+  .col-badge {
+    position: absolute; top: 12px; left: 12px;
+    font-family: var(--f-head); font-size: 10px; font-weight: 900;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 2px; z-index: 2;
+    background: var(--ink); color: var(--cream);
+  }
+  .col-badge.hot { background: #C0392B; }
+  .col-badge.sale { background: #D35400; }
+  .col-badge.best { background: #27AE60; }
+
+  .col-card-body {
+    padding: 16px; display: flex; flex-direction: column; flex-grow: 1;
+  }
+  .col-card-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .col-card-colors {
+    display: flex; align-items: center; gap: 5px;
+  }
+  .col-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.15); display: inline-block;
+  }
+  .col-card-sizes {
+    font-family: var(--f-head); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.05em; color: var(--muted);
+  }
+  .col-card-title {
+    font-family: var(--f-head); font-size: 16px; font-weight: 700;
+    letter-spacing: 0.01em; color: var(--ink);
+    margin-bottom: 8px; line-height: 1.25;
+    cursor: pointer; transition: color 0.2s;
+  }
+  .col-card-title:hover { color: var(--gold); }
+  .col-card-price-row {
+    display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px;
+  }
+  .col-price-new {
+    font-family: var(--f-head); font-size: 18px; font-weight: 900;
+    color: var(--ink);
+  }
+  .col-price-old {
+    font-family: var(--f-body); font-size: 13px; color: var(--muted);
+    text-decoration: line-through;
+  }
+  .col-price-unit {
+    font-family: var(--f-body); font-size: 12px; color: var(--muted);
+  }
+  .col-card-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto;
+  }
+  .btn-col-detail {
+    font-family: var(--f-head); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 10px 8px; border-radius: var(--r);
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    cursor: pointer; text-align: center;
+    transition: all 0.2s var(--ease);
+  }
+  .btn-col-detail:hover {
+    background: var(--ink); color: var(--cream); border-color: var(--ink);
+  }
+  .btn-col-add {
+    font-family: var(--f-head); font-size: 12px; font-weight: 900;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 10px 8px; border-radius: var(--r);
+    border: 1px solid var(--ink); background: var(--ink); color: var(--cream);
+    cursor: pointer; text-align: center;
+    transition: all 0.2s var(--ease);
+  }
+  .btn-col-add:hover {
+    opacity: 0.85; transform: translateY(-1px);
+  }
+
+  /* Empty State */
+  .col-empty {
+    text-align: center; padding: 64px 20px; background: #fff;
+    border-radius: var(--r); border: 1.5px dashed var(--line);
+    margin: 20px 0;
+  }
+  .col-empty p {
+    font-family: var(--f-body); font-size: 16px; color: var(--muted); margin-bottom: 16px;
+  }
+  .btn-reset-filter {
+    font-family: var(--f-head); font-size: 12px; font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 10px 24px; border-radius: var(--r);
+    background: var(--ink); color: var(--cream); cursor: pointer;
+  }
+
+  /* Policy Strip */
+  .col-policy-strip {
+    margin-top: 56px; padding: 36px 0; background: var(--bg-alt);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .col-policy-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .col-policy-item {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .col-pol-icon { font-size: 26px; flex-shrink: 0; }
+  .col-policy-item h4 {
+    font-family: var(--f-head); font-size: 13px; font-weight: 900;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px;
+  }
+  .col-policy-item p {
+    font-family: var(--f-body); font-size: 12.5px; color: var(--muted); line-height: 1.4;
+  }
+
+  /* ══════════════════════════════════════════════
+     PRODUCT DETAIL MODAL (FULL SPECS)
+  ══════════════════════════════════════════════ */
+  .detail-modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px); z-index: 35000;
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .detail-modal-backdrop.open { display: flex; }
+  .detail-modal-box {
+    background: #fff; border-radius: 6px;
+    max-width: 960px; width: 100%; max-height: 90vh;
+    overflow-y: auto; position: relative;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+    animation: modalPop 0.3s var(--ease);
+  }
+  .detail-modal-close {
+    position: absolute; top: 16px; right: 18px; z-index: 10;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--line);
+    font-size: 22px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .detail-modal-close:hover { background: var(--ink); color: #fff; }
+
+  .detail-modal-grid {
+    display: grid; grid-template-columns: 1fr 1.15fr;
+  }
+  .detail-gallery {
+    padding: 32px; background: var(--bg-alt);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .detail-main-img {
+    aspect-ratio: 3/4; border-radius: var(--r); overflow: hidden;
+    position: relative; background: #E0DCD5;
+  }
+  .detail-main-img img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .detail-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--ink); color: var(--cream);
+    font-family: var(--f-head); font-size: 10px; font-weight: 900;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 2px;
+  }
+  .detail-thumbs {
+    display: flex; gap: 10px;
+  }
+  .detail-thumb {
+    width: 64px; height: 80px; border-radius: 2px; overflow: hidden;
+    border: 2px solid transparent; background: #ccc; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .detail-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-thumb.is-active { border-color: var(--ink); }
+
+  .detail-content {
+    padding: 36px 36px 36px 28px;
+    display: flex; flex-direction: column;
+  }
+  .detail-brand {
+    font-family: var(--f-head); font-size: 11px; font-weight: 900;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .detail-title {
+    font-family: var(--f-head); font-size: 26px; font-weight: 900;
+    letter-spacing: 0.01em; color: var(--ink); line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .detail-meta {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    font-family: var(--f-body); font-size: 12.5px; color: var(--muted);
+    margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+  }
+  .detail-stock { color: #27AE60; font-weight: 500; }
+  .detail-price-row {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 22px;
+  }
+  .detail-price-current {
+    font-family: var(--f-head); font-size: 28px; font-weight: 900; color: var(--ink);
+  }
+  .detail-price-old {
+    font-family: var(--f-body); font-size: 15px; color: var(--muted); text-decoration: line-through;
+  }
+  .detail-discount-pill {
+    background: #C0392B; color: #fff;
+    font-family: var(--f-head); font-size: 11px; font-weight: 900;
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .detail-unit {
+    font-family: var(--f-body); font-size: 13px; color: var(--muted);
+  }
+
+  /* Options */
+  .detail-option-group { margin-bottom: 18px; }
+  .detail-option-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .detail-opt-label {
+    font-family: var(--f-head); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+  }
+  .detail-opt-val {
+    font-family: var(--f-body); font-size: 13px; color: var(--muted);
+  }
+  .btn-size-guide-trigger {
+    font-family: var(--f-head); font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold);
+    background: none; border: none; cursor: pointer;
+    text-decoration: underline; padding: 0;
+  }
+  .detail-color-swatches { display: flex; gap: 10px; }
+  .color-swatch {
+    width: 28px; height: 28px; border-radius: 50%;
+    cursor: pointer; position: relative; border: 2px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .color-swatch:hover { transform: scale(1.12); }
+  .color-swatch.is-active {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+  }
+
+  .detail-size-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .size-pill {
+    font-family: var(--f-head); font-size: 13px; font-weight: 700;
+    padding: 8px 16px; border-radius: var(--r);
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .size-pill small { font-weight: 400; opacity: 0.7; font-size: 10.5px; margin-left: 4px; }
+  .size-pill:hover { border-color: var(--ink); }
+  .size-pill.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Detail Actions */
+  .detail-action-row {
+    display: flex; gap: 10px; align-items: stretch; margin-bottom: 24px;
+    padding-top: 8px;
+  }
+  .detail-qty-box {
+    display: flex; align-items: center; border: 1px solid var(--line);
+    border-radius: var(--r); overflow: hidden; background: #fff;
+  }
+  .detail-qty-box button {
+    width: 36px; height: 46px; font-size: 16px; cursor: pointer;
+    background: var(--bg); border: none; transition: background 0.2s;
+  }
+  .detail-qty-box button:hover { background: var(--bg-alt); }
+  .detail-qty-box span {
+    width: 40px; text-align: center; font-family: var(--f-head);
+    font-size: 15px; font-weight: 700;
+  }
+  .btn-detail-add {
+    flex: 1; background: #fff; color: var(--ink);
+    border: 1.5px solid var(--ink); border-radius: var(--r);
+    font-family: var(--f-head); font-size: 13px; font-weight: 900;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s var(--ease);
+  }
+  .btn-detail-add:hover { background: var(--bg-alt); }
+  .btn-detail-buy {
+    flex: 1.1; background: var(--ink); color: var(--cream);
+    border: 1.5px solid var(--ink); border-radius: var(--r);
+    font-family: var(--f-head); font-size: 13px; font-weight: 900;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s var(--ease);
+  }
+  .btn-detail-buy:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* Accordion */
+  .detail-accordion {
+    border-top: 1px solid var(--line); padding-top: 16px;
+  }
+  .detail-accordion details {
+    border-bottom: 1px solid var(--line); padding: 12px 0;
+  }
+  .detail-accordion summary {
+    font-family: var(--f-head); font-size: 13px; font-weight: 900;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; list-style: none; display: flex;
+    justify-content: space-between; align-items: center;
+  }
+  .detail-accordion summary::-webkit-details-marker { display: none; }
+  .detail-accordion summary::after {
+    content: '+'; font-size: 16px; transition: transform 0.2s;
+  }
+  .detail-accordion details[open] summary::after {
+    content: '−';
+  }
+  .detail-accordion .acc-body {
+    padding: 10px 0 4px; font-family: var(--f-body);
+    font-size: 13.5px; line-height: 1.6; color: var(--muted);
+  }
+  .detail-accordion .acc-body ul {
+    list-style: disc; padding-left: 18px; display: flex; flex-direction: column; gap: 6px;
+  }
+
+  /* Size Guide Modal */
+  .size-guide-box { max-width: 620px; text-align: left; }
+  .size-guide-sub {
+    font-family: var(--f-body); font-size: 13px; color: var(--muted); margin-bottom: 16px;
+  }
+  .size-table-wrap { overflow-x: auto; margin-bottom: 18px; }
+  .size-table {
+    width: 100%; border-collapse: collapse; font-family: var(--f-body); font-size: 13px;
+  }
+  .size-table th, .size-table td {
+    padding: 10px 14px; text-align: center; border: 1px solid var(--line);
+  }
+  .size-table th {
+    background: var(--bg-alt); font-family: var(--f-head); font-weight: 900;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .size-guide-note {
+    font-family: var(--f-body); font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 20px;
+    padding: 10px 14px; background: var(--bg); border-radius: var(--r); border-left: 3px solid var(--gold);
+  }
+
+  /* Contact Modal */
+  .contact-modal-box { max-width: 480px; text-align: left; }
+  .contact-links-grid {
+    display: flex; flex-direction: column; gap: 12px; margin-top: 18px;
+  }
+  .contact-card {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+    border-radius: var(--r); border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink);
+    transition: all 0.2s var(--ease); text-decoration: none;
+  }
+  .contact-card:hover {
+    background: var(--ink); color: #fff; transform: translateX(4px);
+    border-color: var(--ink);
+  }
+  .contact-card-icon {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #fff; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .contact-card-info { flex: 1; }
+  .contact-card-title {
+    font-family: var(--f-head); font-size: 14px; font-weight: 900;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .contact-card-handle {
+    font-family: var(--f-body); font-size: 12px; opacity: 0.7;
+  }
+  .contact-card-arrow { font-size: 16px; font-weight: bold; }
+
+  /* Mobile social links in drawer */
+  .mobile-social-drawer {
+    display: flex; gap: 12px; padding: 20px 24px;
+    border-top: 1px solid var(--line); margin-top: 16px;
+  }
+  .mobile-social-drawer a {
+    font-family: var(--f-head); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+
+  @media (max-width: 1100px) {
+    .col-products-grid { grid-template-columns: repeat(3, 1fr); }
+    .col-policy-grid { grid-template-columns: repeat(2, 1fr); }
+    .detail-modal-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .col-products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .col-toolbar { flex-direction: column; align-items: stretch; }
+    .col-filters-left, .col-filters-right { justify-content: space-between; }
+    .col-policy-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ══════════════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════════════ */
+  @media (max-width: 1100px) {
+    .hd-cats { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .look-layout { grid-template-columns: 1fr; }
+    .look-visual { aspect-ratio: 16/9; position: relative; top: auto; }
+    .story-layout { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .has-dd:hover .nav-dd { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 820px) {
+    :root { --head: 88px; --nav-h: 56px; }
+    #site-header { padding: 0 20px; gap: 12px; }
+    .main-nav { display: none; }
+    .nav-menu-btn { display: flex; }
+    .nav-utils > a:not(.nav-cart-btn) { display: none; }
+    .story-layout { grid-template-columns: 1fr; }
+    .story-facts { grid-template-columns: repeat(2, 1fr); }
+    .hd-marquee, .hd-ig, .ann-bar { overflow: hidden; }
+    body { overflow-x: hidden; }
+  }
+  @media (max-width: 768px) {
+    .hd-cats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 390px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .hd-cats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .hero-cta { width: 100%; justify-content: center; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ═══ ANNOUNCEMENT BAR ═══ -->
+<div class="ann-bar" aria-label="Thông báo">
+  <div class="ann-track" aria-hidden="true">
+    <span class="ann-item ann-pulse">★ FREESHIP MỌI ĐƠN</span><span class="ann-sep"></span>
+    <span class="ann-item">Two Souls, One Vibe</span><span class="ann-sep"></span>
+    <span class="ann-item">Đổi trả 30 ngày miễn phí</span><span class="ann-sep"></span>
+    <span class="ann-item ann-pulse">★ Áo đôi cá nhân hoá</span><span class="ann-sep"></span>
+    <span class="ann-item">Điệu cùng nhịp · Mặc cùng gu</span><span class="ann-sep"></span>
+    <span class="ann-item">Cotton 100% · In chuyển nhiệt cao cấp</span><span class="ann-sep"></span>
+    <span class="ann-item ann-pulse">★ FREESHIP MỌI ĐƠN</span><span class="ann-sep"></span>
+    <span class="ann-item">Two Souls, One Vibe</span><span class="ann-sep"></span>
+    <span class="ann-item">Đổi trả 30 ngày miễn phí</span><span class="ann-sep"></span>
+    <span class="ann-item ann-pulse">★ Áo đôi cá nhân hoá</span><span class="ann-sep"></span>
+    <span class="ann-item">Điệu cùng nhịp · Mặc cùng gu</span><span class="ann-sep"></span>
+    <span class="ann-item">Cotton 100% · In chuyển nhiệt cao cấp</span><span class="ann-sep"></span>
+  </div>
+</div>
+
+<!-- ═══ HEADER + MEGA MENU ═══ -->
+<header id="site-header">
+  <a href="#" onclick="showHomeView(); return false;" class="nav-logo" aria-label="DUETTO – Trang chủ">DUETTO</a>
+
+  <nav class="main-nav" aria-label="Điều hướng chính">
+    <ul>
+      <li><a href="#collection" onclick="openCollection('all'); return false;">Shop All</a></li>
+
+      <!-- T-Shirt dropdown -->
+      <li class="has-dd">
+        <a href="#collection" onclick="openCollection('t-shirt'); return false;">T&#8209;Shirt
+          <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dd" role="menu" aria-label="T-Shirt đôi">
+          <div class="dd-col">
+            <div class="dd-col-label">Phân loại</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'basic'); return false;" role="menuitem">Áo thun basic đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'graphic'); return false;" role="menuitem">Áo thun graphic đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'oversize'); return false;" role="menuitem">Áo thun oversize đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'tiedye'); return false;" role="menuitem">Áo thun tie-dye đôi</a></li>
+            </ul>
+          </div>
+          <div class="dd-col">
+            <div class="dd-col-label">Khám phá</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'new'); return false;" role="menuitem">New Arrivals</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'bestseller'); return false;" role="menuitem">Best Sellers</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'sale'); return false;" role="menuitem">Sale T&#8209;Shirt</a></li>
+            </ul>
+          </div>
+          <div class="dd-col">
+            <div class="dd-col-label">Combo</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'combo'); return false;" role="menuitem">Set 2 áo thun</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'combo'); return false;" role="menuitem">Set 3 áo thun</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'combo'); return false;" role="menuitem">Combo đôi trọn bộ</a></li>
+            </ul>
+          </div>
+          <div class="dd-visual">
+            <img src="IMG/nav-tshirt.jpg" alt="T-Shirt đôi DUETTO">
+            <div class="dd-visual-info">
+              <span>T-Shirt đôi</span>
+              <a href="#collection" onclick="openCollection('t-shirt'); return false;">Từ 220.000₫ →</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Hoodie dropdown -->
+      <li class="has-dd">
+        <a href="#collection" onclick="openCollection('hoodie'); return false;">Hoodie
+          <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dd" role="menu" aria-label="Hoodie đôi">
+          <div class="dd-col">
+            <div class="dd-col-label">Phân loại</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('hoodie', 'pullover'); return false;" role="menuitem">Hoodie pullover đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('hoodie', 'zip'); return false;" role="menuitem">Hoodie zip đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('hoodie', 'crop'); return false;" role="menuitem">Hoodie crop đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('hoodie', 'oversize'); return false;" role="menuitem">Hoodie oversized đôi</a></li>
+            </ul>
+          </div>
+          <div class="dd-col">
+            <div class="dd-col-label">Khám phá</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'new'); return false;" role="menuitem">New Arrivals</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'bestseller'); return false;" role="menuitem">Best Sellers</a></li>
+              <li><a href="#collection" onclick="openCollection('hoodie', 'sale'); return false;" role="menuitem">Sale Hoodie</a></li>
+            </ul>
+          </div>
+          <div class="dd-col">
+            <div class="dd-col-label">Combo</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('hoodie', 'combo'); return false;" role="menuitem">Set Hoodie + Áo thun</a></li>
+              <li><a href="#collection" onclick="openCollection('hoodie', 'combo'); return false;" role="menuitem">Combo mùa đông</a></li>
+            </ul>
+          </div>
+          <div class="dd-visual">
+            <img src="IMG/nav-hoodie.jpg" alt="Hoodie đôi DUETTO">
+            <div class="dd-visual-info">
+              <span>Hoodie đôi</span>
+              <a href="#collection" onclick="openCollection('hoodie'); return false;">Từ 390.000₫ →</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Longsleeve dropdown -->
+      <li class="has-dd">
+        <a href="#collection" onclick="openCollection('longsleeve'); return false;">Longsleeve
+          <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dd" role="menu" aria-label="Longsleeve đôi">
+          <div class="dd-col">
+            <div class="dd-col-label">Phân loại</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('longsleeve', 'basic'); return false;" role="menuitem">Longsleeve basic đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('longsleeve', 'graphic'); return false;" role="menuitem">Longsleeve graphic đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('longsleeve', 'stripe'); return false;" role="menuitem">Longsleeve stripe đôi</a></li>
+            </ul>
+          </div>
+          <div class="dd-col">
+            <div class="dd-col-label">Khám phá</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'new'); return false;" role="menuitem">New Arrivals</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'bestseller'); return false;" role="menuitem">Best Sellers</a></li>
+            </ul>
+          </div>
+          <div class="dd-col">
+            <div class="dd-col-label">Combo</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('longsleeve', 'combo'); return false;" role="menuitem">Set Longsleeve đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('longsleeve', 'combo'); return false;" role="menuitem">Combo thu đông</a></li>
+            </ul>
+          </div>
+          <div class="dd-visual">
+            <img src="IMG/nav-longsleeve.jpg" alt="Longsleeve đôi DUETTO">
+            <div class="dd-visual-info">
+              <span>Longsleeve đôi</span>
+              <a href="#collection" onclick="openCollection('longsleeve'); return false;">Từ 260.000₫ →</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Sweater dropdown -->
+      <li class="has-dd">
+        <a href="#collection" onclick="openCollection('sweater'); return false;">Sweater
+          <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dd" role="menu" aria-label="Sweater đôi">
+          <div class="dd-col">
+            <div class="dd-col-label">Phân loại</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('sweater', 'knit'); return false;" role="menuitem">Sweater knit đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('sweater', 'crop'); return false;" role="menuitem">Sweater crop đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('sweater', 'cable'); return false;" role="menuitem">Sweater cable knit đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('sweater', 'oversize'); return false;" role="menuitem">Sweater oversized đôi</a></li>
+            </ul>
+          </div>
+          <div class="dd-col">
+            <div class="dd-col-label">Khám phá</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'new'); return false;" role="menuitem">New Arrivals</a></li>
+              <li><a href="#collection" onclick="openCollection('t-shirt', 'bestseller'); return false;" role="menuitem">Best Sellers</a></li>
+            </ul>
+          </div>
+          <div class="dd-col">
+            <div class="dd-col-label">Combo</div>
+            <ul>
+              <li><a href="#collection" onclick="openCollection('sweater', 'combo'); return false;" role="menuitem">Set Sweater đôi</a></li>
+              <li><a href="#collection" onclick="openCollection('sweater', 'combo'); return false;" role="menuitem">Combo đông ấm</a></li>
+            </ul>
+          </div>
+          <div class="dd-visual">
+            <img src="IMG/nav-sweater.jpg" alt="Sweater đôi DUETTO">
+            <div class="dd-visual-info">
+              <span>Sweater đôi</span>
+              <a href="#collection" onclick="openCollection('sweater'); return false;">Từ 340.000₫ →</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="#collection" onclick="openCollection('sale'); return false;" style="color:var(--gold)">Sale</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-utils">
+    <a href="#" aria-label="Tìm kiếm" onclick="showSearch(); return false;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </a>
+    <button class="nav-cart-btn" aria-label="Giỏ hàng" onclick="openCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Giỏ (<span id="cart-count">0</span>)
+    </button>
+  </div>
+
+  <button class="nav-menu-btn" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-drawer" id="menu-btn">
+    <span></span>
+  </button>
+</header>
+
+<!-- Mobile Drawer -->
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Menu di động">
+  <a href="#collection" onclick="openCollection('all'); closeMobileDrawer();">Shop All</a>
+  <a href="#collection" onclick="openCollection('t-shirt'); closeMobileDrawer();">T&#8209;Shirt đôi (7 mẫu)</a>
+  <a href="#collection" onclick="openCollection('hoodie'); closeMobileDrawer();">Hoodie đôi (7 mẫu)</a>
+  <a href="#collection" onclick="openCollection('longsleeve'); closeMobileDrawer();">Longsleeve đôi (7 mẫu)</a>
+  <a href="#collection" onclick="openCollection('sweater'); closeMobileDrawer();">Sweater đôi (7 mẫu)</a>
+  <a href="#collection" class="drawer-sale" onclick="openCollection('sale'); closeMobileDrawer();">Sale đặc biệt 🔥</a>
+  <a href="#collection" class="drawer-cta" onclick="openCollection('all'); closeMobileDrawer();">Khám phá sản phẩm →</a>
+  <div class="mobile-social-drawer">
+    <a href="https://www.facebook.com/nguyen.son.940/" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://www.instagram.com/ng.sok31_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.tiktok.com/@ng.sok31_" target="_blank" rel="noopener noreferrer">TikTok</a>
+  </div>
+</nav>
+
+<!-- ═══ MINI CART ═══ -->
+<div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Giỏ hàng">
+  <div class="cart-drawer-head">
+    <div class="cart-drawer-title">Giỏ hàng</div>
+    <button class="cart-close" onclick="closeCart()" aria-label="Đóng giỏ hàng">×</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍</div>
+      <p>Giỏ hàng của bạn đang trống.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Tổng cộng</span>
+      <span class="cart-total-amount" id="cart-total">0₫</span>
+    </div>
+    <button class="btn-checkout" onclick="handleCheckout()">Tiến hành thanh toán</button>
+  </div>
+</div>
+
+<!-- Generic modal -->
+<div class="modal-backdrop" id="modal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body"  id="modal-body"></div>
+    <button class="modal-close" onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<main id="main-content">
+
+<div id="home-view">
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" aria-label="Bộ sưu tập nổi bật DUETTO">
+  <div class="hd-slide is-active">
+    <img src="IMG/hero-1.jpg" alt="Cặp đôi mặc áo thun DUETTO – Two Souls, One Vibe" loading="eager" fetchpriority="high">
+    <div class="hd-overlay"></div>
+    <div class="hd-slide-content">
+      <p class="hero-eyebrow">Bộ sưu tập mới — Winter 2026</p>
+      <h1>Hai cá tính,<br>một nhịp điệu.</h1>
+      <p class="hero-sub">Áo đôi cá nhân hoá – nơi phong cách của bạn và người ấy gặp nhau mà không cần phải giống nhau.</p>
+      <button class="hero-cta" onclick="scrollToProducts()">
+        Mua ngay
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hd-slide">
+    <img src="IMG/hero-2.jpg" alt="Hoodie đôi DUETTO – Ấm hơn khi có nhau" loading="lazy">
+    <div class="hd-overlay"></div>
+    <div class="hd-slide-content">
+      <p class="hero-eyebrow">Hoodie đôi — Từ 390.000₫ / cặp</p>
+      <h1>Ấm hơn khi<br>có nhau.</h1>
+      <p class="hero-sub">Hoodie đôi DUETTO – Nỉ dày 380gsm, thiết kế tối giản chuẩn streetwear. Phong cách riêng, vibe chung.</p>
+      <button class="hero-cta" onclick="scrollToProducts()">
+        Khám phá Hoodie
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hd-slide">
+    <img src="IMG/hero-3.jpg" alt="Áo đôi DUETTO – Phong cách riêng, chung một vibe" loading="lazy">
+    <div class="hd-overlay"></div>
+    <div class="hd-slide-content">
+      <p class="hero-eyebrow">T&#8209;Shirt đôi — Từ 220.000₫ / cặp</p>
+      <h1>Phong cách riêng,<br>chung một vibe.</h1>
+      <p class="hero-sub">T&#8209;shirt đôi DUETTO – Cotton 100%, mềm mịn thoáng khí. In chuyển nhiệt cao cấp, bền màu 50+ lần giặt.</p>
+      <button class="hero-cta" onclick="scrollToProducts()">
+        Chọn áo thun đôi
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hd-hero-bars" role="tablist" aria-label="Điều hướng slideshow">
+    <div class="hd-hero-bar is-active" role="tab" aria-selected="true" tabindex="0"><i></i></div>
+    <div class="hd-hero-bar" role="tab" aria-selected="false" tabindex="0"><i></i></div>
+    <div class="hd-hero-bar" role="tab" aria-selected="false" tabindex="0"><i></i></div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="hd-marquee" aria-hidden="true">
+  <div class="hd-marquee-track">
+    <span class="hd-marquee-item">Two Souls, One Vibe</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Áo Đôi Cá Nhân Hoá</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Premium Couple Fashion</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Điệu Cùng Nhịp · Mặc Cùng Gu</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Cotton 100%</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Ship Toàn Quốc</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Từ 220.000₫ / Cặp</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">In Chuyển Nhiệt Cao Cấp</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Two Souls, One Vibe</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Áo Đôi Cá Nhân Hoá</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Premium Couple Fashion</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Điệu Cùng Nhịp · Mặc Cùng Gu</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Cotton 100%</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Ship Toàn Quốc</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">Từ 220.000₫ / Cặp</span><span class="hd-marquee-dot"></span>
+    <span class="hd-marquee-item">In Chuyển Nhiệt Cao Cấp</span><span class="hd-marquee-dot"></span>
+  </div>
+</div>
+
+<!-- ═══ FEATURED CATEGORIES ═══ -->
+<section class="cats-section" id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Chọn theo<br>phong cách đôi</h2>
+      <a href="#products" class="hd-link" onclick="scrollToProducts(); return false;">
+        Xem tất cả
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hd-cats">
+      <div class="hd-rail-item">
+        <div class="hd-rail-swing">
+          <a href="#products" class="hd-cat" onclick="scrollToProducts(); return false;" onclick="openCollection('t-shirt'); return false;" aria-label="Mua T-Shirt đôi từ 220.000₫">
+            <div class="hd-cat-media"><img src="IMG/cat-tshirt.jpg" alt="T-Shirt đôi DUETTO" loading="lazy"></div>
+            <div class="hd-cat-info">
+              <span class="hd-cat-name">T-Shirt đôi</span>
+              <span class="hd-cat-cta">Từ 220K <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="hd-rail-item">
+        <div class="hd-rail-swing">
+          <a href="#products" class="hd-cat" onclick="scrollToProducts(); return false;" onclick="openCollection('hoodie'); return false;" aria-label="Mua Hoodie đôi từ 390.000₫">
+            <div class="hd-cat-media"><img src="IMG/cat-hoodie.jpg" alt="Hoodie đôi DUETTO" loading="lazy"></div>
+            <div class="hd-cat-info">
+              <span class="hd-cat-name">Hoodie đôi</span>
+              <span class="hd-cat-cta">Từ 390K <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="hd-rail-item">
+        <div class="hd-rail-swing">
+          <a href="#products" class="hd-cat" onclick="scrollToProducts(); return false;" onclick="openCollection('longsleeve'); return false;" aria-label="Mua Longsleeve đôi từ 260.000₫">
+            <div class="hd-cat-media"><img src="IMG/cat-longsleeve.jpg" alt="Longsleeve đôi DUETTO" loading="lazy"></div>
+            <div class="hd-cat-info">
+              <span class="hd-cat-name">Longsleeve đôi</span>
+              <span class="hd-cat-cta">Từ 260K <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="hd-rail-item">
+        <div class="hd-rail-swing">
+          <a href="#products" class="hd-cat" onclick="scrollToProducts(); return false;" onclick="openCollection('sweater'); return false;" aria-label="Mua Sweater đôi từ 340.000₫">
+            <div class="hd-cat-media"><img src="IMG/cat-sweater.jpg" alt="Sweater đôi DUETTO" loading="lazy"></div>
+            <div class="hd-cat-info">
+              <span class="hd-cat-name">Sweater đôi</span>
+              <span class="hd-cat-cta">Từ 340K <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEW ARRIVALS (max 7 per category, show 4 featured + expand) ═══ -->
+<section class="products-section" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mới nhất</h2>
+      <span class="hd-link" style="cursor:pointer" onclick="toggleShowMore()">
+        <span id="show-more-label">Xem thêm</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+
+    <!-- Products: data-name, data-price, data-img for cart -->
+    <div class="products-grid hidden-extra" id="products-grid">
+
+      <div class="pro-loop">
+        <div class="product-img">
+          <img src="IMG/tshirt-01.jpg" alt="DUETTO Classic Couple Tee" loading="lazy">
+          <button class="btn-add" onclick="addToCart('DUETTO Classic Couple Tee', 240000, 'IMG/tshirt-01.jpg')" aria-label="Thêm DUETTO Classic Couple Tee vào giỏ hàng">+ Thêm vào giỏ</button>
+        </div>
+        <div class="pro-info">
+          <span class="pro-badge">Mới</span>
+          <div class="pro-name">DUETTO Classic Couple Tee</div>
+          <div class="pro-price"><span class="price-new">240.000₫</span> / cặp</div>
+        </div>
+      </div>
+
+      <div class="pro-loop">
+        <div class="product-img">
+          <img src="IMG/hoodie-01.jpg" alt="DUETTO Monogram Hoodie" loading="lazy">
+          <button class="btn-add" onclick="addToCart('DUETTO Monogram Hoodie', 420000, 'IMG/hoodie-01.jpg')" aria-label="Thêm DUETTO Monogram Hoodie vào giỏ hàng">+ Thêm vào giỏ</button>
+        </div>
+        <div class="pro-info">
+          <span class="pro-badge">Hot</span>
+          <div class="pro-name">DUETTO Monogram Hoodie</div>
+          <div class="pro-price"><span class="price-new">420.000₫</span> / cặp</div>
+        </div>
+      </div>
+
+      <div class="pro-loop">
+        <div class="product-img">
+          <img src="IMG/sweater-01.jpg" alt="DUETTO Minimal Sweater" loading="lazy">
+          <button class="btn-add" onclick="addToCart('DUETTO Minimal Sweater', 360000, 'IMG/sweater-01.jpg')" aria-label="Thêm DUETTO Minimal Sweater vào giỏ hàng">+ Thêm vào giỏ</button>
+        </div>
+        <div class="pro-info">
+          <div class="pro-name">DUETTO Minimal Sweater</div>
+          <div class="pro-price"><span class="price-new">360.000₫</span> / cặp</div>
+        </div>
+      </div>
+
+      <div class="pro-loop">
+        <div class="product-img">
+          <img src="IMG/longsleeve-01.jpg" alt="DUETTO Essentials Longsleeve" loading="lazy">
+          <button class="btn-add" onclick="addToCart('DUETTO Essentials Longsleeve', 280000, 'IMG/longsleeve-01.jpg')" aria-label="Thêm DUETTO Essentials Longsleeve vào giỏ hàng">+ Thêm vào giỏ</button>
+        </div>
+        <div class="pro-info">
+          <span class="pro-badge">Mới</span>
+          <div class="pro-name">DUETTO Essentials Longsleeve</div>
+          <div class="pro-price"><span class="price-new">280.000₫</span> / cặp</div>
+        </div>
+      </div>
+
+      <!-- Extra products (hidden, shown on "Xem thêm") -->
+      <div class="pro-loop">
+        <div class="product-img">
+          <img src="IMG/tshirt-02.jpg" alt="DUETTO Monogram Tee" loading="lazy">
+          <button class="btn-add" onclick="addToCart('DUETTO Monogram Tee', 250000, 'IMG/tshirt-02.jpg')" aria-label="Thêm DUETTO Monogram Tee vào giỏ hàng">+ Thêm vào giỏ</button>
+        </div>
+        <div class="pro-info">
+          <div class="pro-name">DUETTO Monogram Tee</div>
+          <div class="pro-price"><span class="price-new">250.000₫</span> / cặp</div>
+        </div>
+      </div>
+
+      <div class="pro-loop">
+        <div class="product-img">
+          <img src="IMG/hoodie-02.jpg" alt="DUETTO Classic Hoodie" loading="lazy">
+          <button class="btn-add" onclick="addToCart('DUETTO Classic Hoodie', 390000, 'IMG/hoodie-02.jpg')" aria-label="Thêm DUETTO Classic Hoodie vào giỏ hàng">+ Thêm vào giỏ</button>
+        </div>
+        <div class="pro-info">
+          <div class="pro-name">DUETTO Classic Hoodie</div>
+          <div class="pro-price"><span class="price-new">390.000₫</span> / cặp</div>
+        </div>
+      </div>
+
+      <div class="pro-loop">
+        <div class="product-img">
+          <img src="IMG/sweater-02.jpg" alt="DUETTO Classic Sweater" loading="lazy">
+          <button class="btn-add" onclick="addToCart('DUETTO Classic Sweater', 340000, 'IMG/sweater-02.jpg')" aria-label="Thêm DUETTO Classic Sweater vào giỏ hàng">+ Thêm vào giỏ</button>
+        </div>
+        <div class="pro-info">
+          <div class="pro-name">DUETTO Classic Sweater</div>
+          <div class="pro-price"><span class="price-new">340.000₫</span> / cặp</div>
+        </div>
+      </div>
+
+      <div class="pro-loop">
+        <div class="product-img">
+          <img src="IMG/longsleeve-02.jpg" alt="DUETTO Basic Longsleeve" loading="lazy">
+          <button class="btn-add" onclick="addToCart('DUETTO Basic Longsleeve', 260000, 'IMG/longsleeve-02.jpg')" aria-label="Thêm DUETTO Basic Longsleeve vào giỏ hàng">+ Thêm vào giỏ</button>
+        </div>
+        <div class="pro-info">
+          <div class="pro-name">DUETTO Basic Longsleeve</div>
+          <div class="pro-price"><span class="price-new">260.000₫</span> / cặp</div>
+        </div>
+      </div>
+
+    </div><!-- /products-grid -->
+  </div>
+</section>
+
+<!-- ═══ SHOP THE LOOK ═══ -->
+<section class="look-section" id="look">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mặc cùng<br>nhau thế này</h2>
+      <a href="#products" class="hd-link" onclick="scrollToProducts(); return false;">
+        Xem look
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="look-layout">
+      <div class="look-visual">
+        <img src="IMG/look-main.jpg" alt="DUETTO couple look – outfit đôi phối hoàn chỉnh" loading="lazy">
+      </div>
+      <div class="look-items" role="list">
+        <div class="sl-item" role="listitem">
+          <div class="sl-thumb"><img src="IMG/look-tshirt.jpg" alt="Classic Couple Tee" loading="lazy"></div>
+          <div class="sl-info">
+            <div class="sl-name">DUETTO Classic Tee</div>
+            <div class="sl-price">240.000₫ / cặp</div>
+          </div>
+          <button class="sl-add" onclick="addToCart('DUETTO Classic Tee', 240000, 'IMG/look-tshirt.jpg')" aria-label="Thêm Classic Tee vào giỏ hàng">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="sl-item" role="listitem">
+          <div class="sl-thumb"><img src="IMG/look-hoodie.jpg" alt="Monogram Hoodie đôi" loading="lazy"></div>
+          <div class="sl-info">
+            <div class="sl-name">DUETTO Monogram Hoodie</div>
+            <div class="sl-price">420.000₫ / cặp</div>
+          </div>
+          <button class="sl-add" onclick="addToCart('DUETTO Monogram Hoodie', 420000, 'IMG/look-hoodie.jpg')" aria-label="Thêm Monogram Hoodie vào giỏ hàng">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="sl-item" role="listitem">
+          <div class="sl-thumb"><img src="IMG/look-sweater.jpg" alt="Minimal Sweater đôi" loading="lazy"></div>
+          <div class="sl-info">
+            <div class="sl-name">DUETTO Minimal Sweater</div>
+            <div class="sl-price">360.000₫ / cặp</div>
+          </div>
+          <button class="sl-add" onclick="addToCart('DUETTO Minimal Sweater', 360000, 'IMG/look-sweater.jpg')" aria-label="Thêm Minimal Sweater vào giỏ hàng">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="sl-item" role="listitem">
+          <div class="sl-thumb"><img src="IMG/look-longsleeve.jpg" alt="Essentials Longsleeve đôi" loading="lazy"></div>
+          <div class="sl-info">
+            <div class="sl-name">DUETTO Essentials Longsleeve</div>
+            <div class="sl-price">280.000₫ / cặp</div>
+          </div>
+          <button class="sl-add" onclick="addToCart('DUETTO Essentials Longsleeve', 280000, 'IMG/look-longsleeve.jpg')" aria-label="Thêm Essentials Longsleeve vào giỏ hàng">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRAND STORY ═══ -->
+<section id="about">
+  <div class="wrap">
+    <div class="story-layout">
+      <div class="story-visual">
+        <img src="IMG/story.jpg" alt="DUETTO – thương hiệu áo đôi cá nhân hoá" loading="lazy">
+      </div>
+      <div class="story-text">
+        <h2>Hai cá tính.<br>Một giai điệu<br>chung.</h2>
+        <p>DUETTO được sinh ra từ ý tưởng rằng tình yêu không cần giống nhau – chỉ cần đồng điệu. Cũng như một bản duetto trong âm nhạc, hai giọng ca khác biệt vẫn tạo nên một giai điệu chung.</p>
+        <p>Mỗi chiếc áo DUETTO được thiết kế để tôn lên cá tính riêng của từng người, nhưng khi đứng cạnh nhau, cả hai tạo nên một vibe hoàn chỉnh – rất bạn, rất mình, và rất <em>chúng mình</em>.</p>
+        <div class="story-facts">
+          <div class="fact-item"><div class="fact-num">4</div><div class="fact-label">dòng sản phẩm đôi</div></div>
+          <div class="fact-item"><div class="fact-num">220K</div><div class="fact-label">giá khởi điểm / cặp</div></div>
+          <div class="fact-item"><div class="fact-num">30</div><div class="fact-label">ngày đổi trả miễn phí</div></div>
+          <div class="fact-item"><div class="fact-num">63</div><div class="fact-label">tỉnh thành ship toàn quốc</div></div>
+        </div>
+        <a href="#" class="hd-link" onclick="showModal('Về DUETTO', 'Thương hiệu DUETTO được thành lập ngày 19/10/2026 bởi nhóm 6 người trẻ đam mê thời trang. Chúng tôi tin rằng áo đôi không chỉ là trang phục – đó là ngôn ngữ tình yêu. Liên hệ: contact@duetto-fashion.example'); return false;">
+          Về chúng mình
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAND ═══ -->
+<div class="trust-band">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="trust-text"><h4>Freeship toàn quốc</h4><p>Mọi đơn hàng, không tối thiểu</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
+        <div class="trust-text"><h4>Đổi trả 30 ngày</h4><p>Không vừa size, đổi ngay miễn phí</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div class="trust-text"><h4>Chất liệu cao cấp</h4><p>Cotton 100%, in chuyển nhiệt bền màu</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="trust-text"><h4>Cá nhân hoá theo đôi</h4><p>Thiết kế theo yêu cầu, nhận trong 5–7 ngày</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INSTAGRAM MARQUEE ═══ -->
+<section class="ig-section" id="instagram">
+  <p class="ig-label">@DUETTO.Fashion · Theo dõi để cập nhật look mới nhất</p>
+  <div class="hd-ig">
+    <div class="hd-ig-run" aria-hidden="true">
+      <div class="ig-photo"><img src="IMG/ig-01.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-02.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-03.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-04.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-05.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-06.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-07.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-08.jpg" alt="" loading="lazy"></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="ig-photo"><img src="IMG/ig-01.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-02.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-03.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-04.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-05.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-06.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-07.jpg" alt="" loading="lazy"></div>
+      <div class="ig-photo"><img src="IMG/ig-08.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /#home-view -->
+
+<!-- ═══════════════════════════════════════════════
+     COLLECTION VIEW (HADES.VN STYLE CATALOG)
+═══════════════════════════════════════════════ -->
+<div id="collection-view" class="collection-view" style="display:none">
+  <!-- Breadcrumbs & Return Bar -->
+  <div class="col-bar-wrap">
+    <div class="wrap col-bar">
+      <nav class="col-breadcrumb" aria-label="Breadcrumb">
+        <a href="#" onclick="showHomeView(); return false;">Trang chủ</a>
+        <span class="col-bc-sep">/</span>
+        <a href="#" onclick="openCollection('all'); return false;">Sản phẩm đôi</a>
+        <span class="col-bc-sep">/</span>
+        <span id="col-crumb-current" class="col-bc-current">T-Shirt đôi</span>
+      </nav>
+      <button class="btn-back-home" onclick="showHomeView()">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Quay lại trang chủ
+      </button>
+    </div>
+  </div>
+
+  <!-- Collection Hero Banner -->
+  <section class="col-hero">
+    <div class="wrap col-hero-inner">
+      <div class="col-hero-content">
+        <span class="col-hero-badge" id="col-hero-badge">DUETTO COLLECTION</span>
+        <h1 class="col-hero-title" id="col-hero-title">T-SHIRT ĐÔI</h1>
+        <p class="col-hero-desc" id="col-hero-desc">Bộ sưu tập áo thun đôi cá nhân hoá 100% Cotton Combed 2 chiều định lượng 250gsm, in chuyển nhiệt cao cấp không bong tróc. Thiết kế streetwear chuẩn form Boxy Unisex cho cả hai.</p>
+      </div>
+      <div class="col-hero-stats">
+        <div class="col-stat-item">
+          <span class="col-stat-num" id="col-stat-count">7</span>
+          <span class="col-stat-lbl">Mẫu thiết kế</span>
+        </div>
+        <div class="col-stat-item">
+          <span class="col-stat-num">100%</span>
+          <span class="col-stat-lbl">Cotton Combed</span>
+        </div>
+        <div class="col-stat-item">
+          <span class="col-stat-num">30D</span>
+          <span class="col-stat-lbl">Đổi trả tận nơi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Category Switch Tabs (Pills) -->
+  <div class="col-tabs-bar">
+    <div class="wrap col-tabs-scroll">
+      <button class="col-tab-pill" data-cat="all" onclick="openCollection('all')">Tất cả sản phẩm (28)</button>
+      <button class="col-tab-pill" data-cat="t-shirt" onclick="openCollection('t-shirt')">T-Shirt đôi (7)</button>
+      <button class="col-tab-pill" data-cat="hoodie" onclick="openCollection('hoodie')">Hoodie đôi (7)</button>
+      <button class="col-tab-pill" data-cat="longsleeve" onclick="openCollection('longsleeve')">Longsleeve đôi (7)</button>
+      <button class="col-tab-pill" data-cat="sweater" onclick="openCollection('sweater')">Sweater đôi (7)</button>
+      <button class="col-tab-pill" data-cat="sale" onclick="openCollection('sale')">Sale đặc biệt 🔥</button>
+    </div>
+  </div>
+
+  <!-- Filter & Sort Toolbar (Hades Style) -->
+  <section class="col-filter-section">
+    <div class="wrap">
+      <div class="col-toolbar">
+        <div class="col-filters-left">
+          <div class="col-filter-group">
+            <label for="filter-sub">Phân loại:</label>
+            <select id="filter-sub" onchange="onFilterChange()">
+              <option value="all">Tất cả phân loại</option>
+            </select>
+          </div>
+          <div class="col-filter-group">
+            <label for="filter-price">Mức giá:</label>
+            <select id="filter-price" onchange="onFilterChange()">
+              <option value="all">Tất cả mức giá</option>
+              <option value="under-300">Dưới 300.000₫</option>
+              <option value="300-400">300.000₫ – 400.000₫</option>
+              <option value="over-400">Trên 400.000₫</option>
+            </select>
+          </div>
+          <div class="col-filter-group">
+            <label for="filter-size">Kích cỡ:</label>
+            <select id="filter-size" onchange="onFilterChange()">
+              <option value="all">Tất cả size</option>
+              <option value="S">Size S (45–55kg)</option>
+              <option value="M">Size M (55–68kg)</option>
+              <option value="L">Size L (68–78kg)</option>
+              <option value="XL">Size XL (78–92kg)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-filters-right">
+          <span class="col-item-counter" id="col-item-counter">Đang hiển thị 7 sản phẩm</span>
+          <div class="col-filter-group">
+            <label for="filter-sort">Sắp xếp:</label>
+            <select id="filter-sort" onchange="onFilterChange()">
+              <option value="featured">Nổi bật nhất</option>
+              <option value="newest">Mới nhất</option>
+              <option value="price-asc">Giá: Thấp đến Cao</option>
+              <option value="price-desc">Giá: Cao đến Thấp</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collection Product Grid -->
+      <div class="col-products-grid" id="col-products-grid">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="col-empty" id="col-empty" style="display:none">
+        <p>Không có sản phẩm nào phù hợp với bộ lọc hiện tại.</p>
+        <button class="btn-reset-filter" onclick="resetFilters()">Đặt lại bộ lọc</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reassurance / Policy Strip -->
+  <section class="col-policy-strip">
+    <div class="wrap col-policy-grid">
+      <div class="col-policy-item">
+        <span class="col-pol-icon">🚀</span>
+        <div>
+          <h4>FREESHIP TOÀN QUỐC</h4>
+          <p>Mọi đơn hàng đôi đều được miễn phí vận chuyển 100%</p>
+        </div>
+      </div>
+      <div class="col-policy-item">
+        <span class="col-pol-icon">🔄</span>
+        <div>
+          <h4>ĐỔI TRẢ 30 NGÀY</h4>
+          <p>Hỗ trợ đổi size tận nhà miễn phí trong 30 ngày</p>
+        </div>
+      </div>
+      <div class="col-policy-item">
+        <span class="col-pol-icon">🛡️</span>
+        <div>
+          <h4>BẢO HÀNH HÌNH IN 6T</h4>
+          <p>Cam kết hình in không bong tróc, nứt vỡ khi giặt máy</p>
+        </div>
+      </div>
+      <div class="col-policy-item">
+        <span class="col-pol-icon">💬</span>
+        <div>
+          <h4>HỖ TRỢ CÁ NHÂN HOÁ</h4>
+          <p>Nhắn Fanpage để in tên, số kỷ niệm riêng biệt</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /#collection-view -->
+
+<!-- ═══════════════════════════════════════════════
+     PRODUCT DETAIL MODAL (FULL PRODUCT SPECS)
+═══════════════════════════════════════════════ -->
+<div class="detail-modal-backdrop" id="product-detail-modal" onclick="closeProductDetail(event)">
+  <div class="detail-modal-box" onclick="event.stopPropagation()">
+    <button class="detail-modal-close" onclick="closeProductDetail()" aria-label="Đóng chi tiết">×</button>
+    <div class="detail-modal-grid">
+      <!-- Left: Gallery -->
+      <div class="detail-gallery">
+        <div class="detail-main-img" id="detail-main-img-box">
+          <img src="" alt="" id="detail-img">
+          <span class="detail-badge" id="detail-badge">MỚI</span>
+        </div>
+        <div class="detail-thumbs">
+          <button class="detail-thumb is-active" id="detail-thumb-btn-1" onclick="switchDetailThumb(0)"><img src="" id="detail-thumb-1" alt="Ảnh 1"></button>
+          <button class="detail-thumb" id="detail-thumb-btn-2" onclick="switchDetailThumb(1)"><img src="" id="detail-thumb-2" alt="Ảnh 2"></button>
+        </div>
+      </div>
+
+      <!-- Right: Content & Specs -->
+      <div class="detail-content">
+        <div class="detail-brand">DUETTO · STREETWEAR ĐÔI</div>
+        <h2 class="detail-title" id="detail-title">DUETTO Classic Couple Tee</h2>
+        
+        <div class="detail-meta">
+          <span class="detail-sku" id="detail-sku">Mã: DTT-TS-01</span>
+          <span class="detail-rating">★★★★★ <strong id="detail-rating-num">5.0</strong> (<span id="detail-reviews-num">128</span> đánh giá)</span>
+          <span class="detail-stock">● Còn hàng</span>
+        </div>
+
+        <div class="detail-price-row">
+          <span class="detail-price-current" id="detail-price">240.000₫</span>
+          <del class="detail-price-old" id="detail-price-old">280.000₫</del>
+          <span class="detail-discount-pill" id="detail-discount">-14%</span>
+          <span class="detail-unit">/ cặp đôi (2 áo)</span>
+        </div>
+
+        <!-- Color Selection -->
+        <div class="detail-option-group">
+          <div class="detail-option-head">
+            <span class="detail-opt-label">Màu sắc:</span>
+            <span class="detail-opt-val" id="detail-color-selected">Đen Classic</span>
+          </div>
+          <div class="detail-color-swatches" id="detail-color-swatches">
+            <button class="color-swatch is-active" data-color="Đen Classic" style="background:#111" onclick="selectColor(this)" aria-label="Đen Classic"></button>
+            <button class="color-swatch" data-color="Trắng Sữa" style="background:#FAF8F5; border:1px solid #ccc" onclick="selectColor(this)" aria-label="Trắng Sữa"></button>
+            <button class="color-swatch" data-color="Xám Tiêu" style="background:#8C8885" onclick="selectColor(this)" aria-label="Xám Tiêu"></button>
+            <button class="color-swatch" data-color="Nâu Mocha" style="background:#5C4838" onclick="selectColor(this)" aria-label="Nâu Mocha"></button>
+          </div>
+        </div>
+
+        <!-- Size Selection -->
+        <div class="detail-option-group">
+          <div class="detail-option-head">
+            <span class="detail-opt-label">Kích thước cặp đôi:</span>
+            <button class="btn-size-guide-trigger" onclick="openSizeGuideModal()">
+              📏 Bảng hướng dẫn chọn size
+            </button>
+          </div>
+          <div class="detail-size-pills" id="detail-size-pills">
+            <button class="size-pill" data-size="S" onclick="selectSize(this)">S <small>(45-55kg)</small></button>
+            <button class="size-pill is-active" data-size="M" onclick="selectSize(this)">M <small>(55-68kg)</small></button>
+            <button class="size-pill" data-size="L" onclick="selectSize(this)">L <small>(68-78kg)</small></button>
+            <button class="size-pill" data-size="XL" onclick="selectSize(this)">XL <small>(78-92kg)</small></button>
+          </div>
+        </div>
+
+        <!-- Quantity & Add to Cart -->
+        <div class="detail-action-row">
+          <div class="detail-qty-box">
+            <button onclick="changeDetailQty(-1)" aria-label="Giảm">−</button>
+            <span id="detail-qty-num">1</span>
+            <button onclick="changeDetailQty(1)" aria-label="Tăng">+</button>
+          </div>
+          <button class="btn-detail-add" onclick="addCurrentDetailToCart()">
+            🛒 Thêm vào giỏ hàng
+          </button>
+          <button class="btn-detail-buy" onclick="buyCurrentDetailNow()">
+            ⚡ Mua ngay
+          </button>
+        </div>
+
+        <!-- Deep Specs Tabs / Accordion -->
+        <div class="detail-accordion">
+          <details open>
+            <summary>Đặc tính chất liệu & Công nghệ in</summary>
+            <div class="acc-body">
+              <ul>
+                <li><strong>Chất liệu vải:</strong> 100% Cotton Combed 2 chiều cao cấp, sợi bông chải kỹ định lượng 250gsm (với T-Shirt / Longsleeve) hoặc Nỉ bông dày dặn 380gsm (với Hoodie / Sweater). Thấm hút mồ hôi, mềm mịn tuyệt đối.</li>
+                <li><strong>Công nghệ in ấn:</strong> In chuyển nhiệt Pet kỹ thuật số cao cấp đạt tiêu chuẩn quốc tế, mực in an toàn với da, cam kết không nứt vỡ hay bay màu qua hơn 50 lần giặt máy.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Form dáng & Thiết kế cá nhân hoá</summary>
+            <div class="acc-body">
+              <ul>
+                <li><strong>Form dáng:</strong> Unisex Boxy / Oversized đứng form tôn dáng cho cả bạn nam và bạn nữ. Cổ áo bo dệt 3cm chống bai nhão qua thời gian.</li>
+                <li><strong>Cá nhân hoá áo đôi:</strong> Hỗ trợ in tên cặp đôi, ngày kỷ niệm, toạ độ tình yêu hoặc icon riêng theo yêu cầu.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Hướng dẫn bảo quản & Giặt là</summary>
+            <div class="acc-body">
+              <ul>
+                <li>Luôn lộn trái áo khi giặt và khi phơi để giữ hình in luôn sắc nét nhất.</li>
+                <li>Không ngâm áo với chất tẩy có nồng độ Clo cao.</li>
+                <li>Ủi mặt trái ở nhiệt độ vừa, tránh ủi trực tiếp lên bề mặt hình in.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Chính sách vận chuyển & Bảo hành</summary>
+            <div class="acc-body">
+              <ul>
+                <li><strong>Freeship:</strong> Miễn phí vận chuyển 100% toàn quốc cho mọi đơn hàng.</li>
+                <li><strong>Đổi trả:</strong> Hỗ trợ đổi size miễn phí tận nhà trong vòng 30 ngày.</li>
+                <li><strong>Bảo hành:</strong> Bảo hành hình in 6 tháng kể từ ngày nhận hàng. Kiểm tra hàng thoải mái trước khi thanh toán.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SIZE GUIDE MODAL
+═══════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="size-guide-modal" onclick="closeSizeGuideModal()">
+  <div class="modal-box size-guide-box" onclick="event.stopPropagation()">
+    <div class="modal-title">BẢNG HƯỚNG DẪN CHỌN SIZE ĐÔI</div>
+    <p class="size-guide-sub">Form dáng Unisex Boxy Oversized chuẩn streetwear – Khuyên chọn tăng 1 size nếu muốn mặc rộng phủ mông cá tính.</p>
+    <div class="size-table-wrap">
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Cân nặng</th>
+            <th>Chiều cao</th>
+            <th>Dài áo</th>
+            <th>Rộng ngực</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>45 – 55 kg</td>
+            <td>1m50 – 1m62</td>
+            <td>68 cm</td>
+            <td>104 cm</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>55 – 68 kg</td>
+            <td>1m63 – 1m72</td>
+            <td>71 cm</td>
+            <td>110 cm</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>68 – 78 kg</td>
+            <td>1m73 – 1m80</td>
+            <td>74 cm</td>
+            <td>116 cm</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>78 – 92 kg</td>
+            <td>1m78 – 1m88</td>
+            <td>77 cm</td>
+            <td>122 cm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="size-guide-note">
+      💡 <em>Bạn băn khoăn về kích cỡ? Nhắn tin ngay cho chúng mình qua <a href="https://www.facebook.com/nguyen.son.940/" target="_blank" rel="noopener noreferrer">Facebook</a> hoặc <a href="https://www.instagram.com/ng.sok31_/" target="_blank" rel="noopener noreferrer">Instagram</a> để được tư vấn size chuẩn xác 100%!</em>
+    </div>
+    <button class="modal-close" onclick="closeSizeGuideModal()">Đã hiểu, đóng bảng size</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT MODAL
+═══════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="contact-modal" onclick="closeContactModal()">
+  <div class="modal-box contact-modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title">KẾT NỐI VỚI DUETTO</div>
+    <p class="modal-body">Chúng mình luôn sẵn sàng lắng nghe, tư vấn chọn size và cá nhân hoá áo đôi 24/7:</p>
+    <div class="contact-links-grid">
+      <a href="https://www.facebook.com/nguyen.son.940/" target="_blank" rel="noopener noreferrer" class="contact-card fb">
+        <div class="contact-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </div>
+        <div class="contact-card-info">
+          <div class="contact-card-title">Facebook</div>
+          <div class="contact-card-handle">nguyen.son.940</div>
+        </div>
+        <span class="contact-card-arrow">→</span>
+      </a>
+      <a href="https://www.instagram.com/ng.sok31_/" target="_blank" rel="noopener noreferrer" class="contact-card ig">
+        <div class="contact-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="contact-card-info">
+          <div class="contact-card-title">Instagram</div>
+          <div class="contact-card-handle">@ng.sok31_</div>
+        </div>
+        <span class="contact-card-arrow">→</span>
+      </a>
+      <a href="https://www.tiktok.com/@ng.sok31_" target="_blank" rel="noopener noreferrer" class="contact-card tt">
+        <div class="contact-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z"/></svg>
+        </div>
+        <div class="contact-card-info">
+          <div class="contact-card-title">TikTok</div>
+          <div class="contact-card-handle">@ng.sok31_</div>
+        </div>
+        <span class="contact-card-arrow">→</span>
+      </a>
+    </div>
+    <button class="modal-close" onclick="closeContactModal()" style="margin-top:20px">Đóng cửa sổ</button>
+  </div>
+</div>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">DUETTO</div>
+        <p>Thương hiệu áo đôi cá nhân hoá – nơi phong cách của bạn và người ấy gặp nhau. Hai cá tính, một giai điệu chung.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/nguyen.son.940/" target="_blank" rel="noopener noreferrer" aria-label="Facebook cá nhân DUETTO">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/ng.sok31_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram DUETTO">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@ng.sok31_" target="_blank" rel="noopener noreferrer" aria-label="TikTok DUETTO">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sản phẩm</h4>
+        <ul>
+          <li><a href="#collection" onclick="openCollection('t-shirt'); return false;">T-Shirt đôi (7 mẫu)</a></li>
+          <li><a href="#collection" onclick="openCollection('hoodie'); return false;">Hoodie đôi (7 mẫu)</a></li>
+          <li><a href="#collection" onclick="openCollection('longsleeve'); return false;">Longsleeve đôi (7 mẫu)</a></li>
+          <li><a href="#collection" onclick="openCollection('sweater'); return false;">Sweater đôi (7 mẫu)</a></li>
+          <li><a href="#collection" onclick="openCollection('sale'); return false;" style="color:var(--gold)">Sale đặc biệt</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="#" onclick="showModal('Hướng dẫn chọn size','Áo thun & Longsleeve: S (45–55kg), M (55–65kg), L (65–75kg), XL (75–90kg).\nHoodie & Sweater: S (45–55kg), M (55–70kg), L (70–85kg), XL (85–100kg).\nGợi ý: Chọn size to hơn 1 bậc nếu thích oversize.'); return false;">Hướng dẫn chọn size</a></li>
+          <li><a href="#" onclick="showModal('Chính sách đổi trả','Đổi trả miễn phí trong 30 ngày kể từ ngày nhận hàng. Điều kiện: Sản phẩm chưa qua sử dụng, còn nguyên tem nhãn. Liên hệ: contact@duetto-fashion.example để được hỗ trợ.'); return false;">Chính sách đổi trả</a></li>
+          <li><a href="#" onclick="showModal('Vận chuyển & Giao hàng','Freeship 100% toàn quốc. Giao trong 2–4 ngày (TP. HCM, Hà Nội), 4–7 ngày (tỉnh thành khác). Đơn hàng cá nhân hoá: 5–7 ngày làm việc.'); return false;">Vận chuyển & Giao hàng</a></li>
+          <li><a href="#" onclick="showModal('Câu hỏi thường gặp','Hỏi: Áo có bị phai màu không? → In chuyển nhiệt cao cấp, bền màu 50+ lần giặt.\nHỏi: Có thể in tên/hình ảnh riêng không? → Có! Liên hệ Fanpage để được tư vấn.\nHỏi: Mua lẻ hay phải mua cặp? → Bạn có thể mua lẻ từng cái.'); return false;">Câu hỏi thường gặp</a></li>
+          <li><a href="#" onclick="openContactModal(); return false;">Liên hệ trực tiếp</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Về DUETTO</h4>
+        <ul>
+          <li><a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">Câu chuyện thương hiệu</a></li>
+          <li><a href="#" onclick="showModal('Chất liệu & In ấn','Áo thun & Longsleeve: 100% Cotton Combed 32s. Hoodie & Sweater: Cotton + Polyester, nỉ bông cao cấp 380gsm. In chuyển nhiệt DTF – sắc nét, bền màu, không bong tróc.'); return false;">Chất liệu & In ấn</a></li>
+          <li><a href="#" onclick="showModal('Cá nhân hoá áo đôi','Nhắn tin Fanpage Facebook hoặc email contact@duetto-fashion.example để được tư vấn thiết kế riêng. Thời gian sản xuất: 5–7 ngày làm việc.'); return false;">Cá nhân hoá áo đôi</a></li>
+          <li><a href="mailto:contact@duetto-fashion.example">Hợp tác & PR</a></li>
+          <li><a href="mailto:contact@duetto-fashion.example">Tuyển dụng</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DUETTO Fashion. Thành lập 19/10/2026 tại TP. Hồ Chí Minh.</span>
+      <span>Ảnh sản phẩm do DUETTO cung cấp. Mọi quyền bảo lưu.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ── IMAGE PLACEHOLDER ──────────────────────── */
+document.querySelectorAll('img[src^="IMG/"]').forEach(function(img) {
+  img.addEventListener('error', function() {
+    var wrap = this.parentElement;
+    if (!wrap) return;
+    this.style.display = 'none';
+    if (wrap.querySelector('.img-placeholder-label')) return;
+    wrap.classList.add('img-placeholder-box');
+    var label = document.createElement('div');
+    label.className = 'img-placeholder-label';
+    label.textContent = this.getAttribute('src');
+    wrap.appendChild(label);
+  });
+});
+
+/* ── HERO SLIDESHOW ─────────────────────────── */
+(function() {
+  var slides  = document.querySelectorAll('.hd-slide');
+  var bars    = document.querySelectorAll('.hd-hero-bar');
+  var hero    = document.querySelector('.hero');
+  var current = 0;
+  var timer;
+
+  function resetBar(bar) {
+    var i = bar.querySelector('i');
+    i.style.animation = 'none';
+    void i.offsetHeight;
+    i.style.animation = '';
+  }
+  function goTo(idx) {
+    slides[current].classList.remove('is-active');
+    bars[current].classList.remove('is-active');
+    bars[current].classList.add('is-done');
+    current = idx;
+    slides[current].classList.add('is-active');
+    bars[current].classList.remove('is-done');
+    resetBar(bars[current]);
+    bars[current].classList.add('is-active');
+  }
+  function next() {
+    var n = (current + 1) % slides.length;
+    if (n === 0) bars.forEach(function(b){ b.classList.remove('is-done'); });
+    goTo(n);
+  }
+  function start() { timer = setInterval(next, 6000); }
+  function stop()  { clearInterval(timer); }
+
+  bars.forEach(function(bar, i) {
+    bar.addEventListener('click', function() {
+      stop();
+      bars.forEach(function(b){ b.classList.remove('is-done'); });
+      for (var j = 0; j < i; j++) bars[j].classList.add('is-done');
+      goTo(i);
+      start();
+    });
+  });
+  hero.addEventListener('mouseenter', function(){ hero.classList.add('is-paused'); stop(); });
+  hero.addEventListener('mouseleave', function(){ hero.classList.remove('is-paused'); start(); });
+  start();
+})();
+
+/* ── MOBILE DRAWER ──────────────────────────── */
+var menuBtn = document.getElementById('menu-btn');
+var mobileDrawer = document.getElementById('mobile-drawer');
+function closeMobileDrawer() {
+  mobileDrawer.classList.remove('is-open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+menuBtn.addEventListener('click', function() {
+  var open = mobileDrawer.classList.toggle('is-open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+/* ── SCROLL TO PRODUCTS ─────────────────────── */
+function scrollToProducts() {
+  var el = document.getElementById('products');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ── SHOW MORE PRODUCTS ─────────────────────── */
+var showingMore = false;
+function toggleShowMore() {
+  var grid  = document.getElementById('products-grid');
+  var label = document.getElementById('show-more-label');
+  showingMore = !showingMore;
+  grid.classList.toggle('hidden-extra', !showingMore);
+  label.textContent = showingMore ? 'Thu gọn' : 'Xem thêm';
+}
+
+/* ── CART SYSTEM ────────────────────────────── */
+var cart = [];
+
+function addToCart(name, price, img) {
+  var existing = cart.find(function(item){ return item.name === name; });
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name: name, price: price, img: img, qty: 1 });
+  }
+  updateCartUI();
+  showToast('✓ Đã thêm "' + name + '" vào giỏ!');
+}
+
+function removeFromCart(name) {
+  cart = cart.filter(function(item){ return item.name !== name; });
+  updateCartUI();
+}
+
+function changeQty(name, delta) {
+  var item = cart.find(function(i){ return i.name === name; });
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(name);
+  else updateCartUI();
+}
+
+function updateCartUI() {
+  var count = cart.reduce(function(s, item){ return s + item.qty; }, 0);
+  var total = cart.reduce(function(s, item){ return s + item.price * item.qty; }, 0);
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total').textContent = total.toLocaleString('vi-VN') + '₫';
+  renderCartItems();
+}
+
+function renderCartItems() {
+  var el = document.getElementById('cart-items');
+  if (cart.length === 0) {
+    el.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p>Giỏ hàng của bạn đang trống.</p></div>';
+    return;
+  }
+  el.innerHTML = cart.map(function(item) {
+    return '<div class="cart-item">' +
+      '<div class="cart-item-img"><img src="' + item.img + '" alt="' + item.name + '"></div>' +
+      '<div class="cart-item-info">' +
+        '<div class="cart-item-name">' + item.name + '</div>' +
+        '<div class="cart-item-price">' + item.price.toLocaleString('vi-VN') + '₫ / cặp</div>' +
+        '<div class="cart-item-qty">' +
+          '<button class="cart-qty-btn" onclick="changeQty(\'' + item.name.replace(/'/g, "\\'") + '\', -1)" aria-label="Giảm số lượng">−</button>' +
+          '<span>' + item.qty + '</span>' +
+          '<button class="cart-qty-btn" onclick="changeQty(\'' + item.name.replace(/'/g, "\\'") + '\', 1)" aria-label="Tăng số lượng">+</button>' +
+          '<button class="cart-item-remove" onclick="removeFromCart(\'' + item.name.replace(/'/g, "\\'") + '\')" aria-label="Xoá sản phẩm">Xoá</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function openCart() {
+  document.getElementById('cart-backdrop').classList.add('open');
+  document.getElementById('cart-drawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-backdrop').classList.remove('open');
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleCheckout() {
+  if (cart.length === 0) {
+    showToast('⚠ Giỏ hàng đang trống!');
+    return;
+  }
+  closeCart();
+  showModal('Tiến hành thanh toán', 'Vui lòng liên hệ chúng mình để hoàn tất đơn hàng:\n📧 contact@duetto-fashion.example\n📱 Nhắn tin Fanpage: facebook.com/DUETTO.Fashion\n\nChúng mình sẽ phản hồi trong vòng 30 phút!');
+}
+
+/* ── TOAST ──────────────────────────────────── */
+function showToast(msg) {
+  var toast = document.createElement('div');
+  toast.className = 'cart-toast';
+  toast.innerHTML = '<span class="cart-toast-icon">🛒</span> ' + msg;
+  document.body.appendChild(toast);
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() { toast.classList.add('show'); });
+  });
+  setTimeout(function() {
+    toast.classList.remove('show');
+    setTimeout(function() { toast.remove(); }, 400);
+  }, 2800);
+}
+
+/* ── MODAL ──────────────────────────────────── */
+function showModal(title, body) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').style.whiteSpace = 'pre-line';
+  document.getElementById('modal-body').textContent = body;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+/* ── SEARCH STUB ────────────────────────────── */
+function showSearch() {
+  showModal('Tìm kiếm sản phẩm', 'Tính năng tìm kiếm đang được phát triển.\nVui lòng liên hệ Fanpage hoặc email contact@duetto-fashion.example để được tư vấn sản phẩm.');
+}
+/* ═══════════════════════════════════════════════
+   DUETTO COMPLETE PRODUCT DATABASE (28 PRODUCTS, MAX 7 PER CATEGORY)
+═══════════════════════════════════════════════ */
+var PRODUCTS = [
+  // T-SHIRT (7 items)
+  { id: 'ts-01', cat: 't-shirt', sub: 'basic', name: 'DUETTO Classic Couple Tee', price: 240000, origPrice: 280000, badge: 'Mới', img: 'IMG/tshirt-01.jpg', sku: 'DTT-TS-01', rating: 5.0, reviews: 128 },
+  { id: 'ts-02', cat: 't-shirt', sub: 'graphic', name: 'DUETTO "Two Souls" Graphic Tee', price: 260000, origPrice: 300000, badge: 'Hot', img: 'IMG/tshirt-02.jpg', sku: 'DTT-TS-02', rating: 5.0, reviews: 96 },
+  { id: 'ts-03', cat: 't-shirt', sub: 'oversize', name: 'DUETTO Monogram Boxy Tee', price: 250000, origPrice: 290000, badge: 'Bán chạy', img: 'IMG/tshirt-03.jpg', sku: 'DTT-TS-03', rating: 4.9, reviews: 154 },
+  { id: 'ts-04', cat: 't-shirt', sub: 'basic', name: 'DUETTO Minimalist Pocket Tee', price: 220000, origPrice: 260000, badge: '', img: 'IMG/tshirt-04.jpg', sku: 'DTT-TS-04', rating: 4.8, reviews: 82 },
+  { id: 'ts-05', cat: 't-shirt', sub: 'tiedye', name: 'DUETTO Tie-Dye Sunset Couple Tee', price: 260000, origPrice: 310000, badge: 'Mới', img: 'IMG/tshirt-05.jpg', sku: 'DTT-TS-05', rating: 4.9, reviews: 74 },
+  { id: 'ts-06', cat: 't-shirt', sub: 'oversize', name: 'DUETTO Street Oversize Duo Tee', price: 250000, origPrice: 290000, badge: '', img: 'IMG/tshirt-06.jpg', sku: 'DTT-TS-06', rating: 5.0, reviews: 110 },
+  { id: 'ts-07', cat: 't-shirt', sub: 'basic', name: 'DUETTO Signature Embroidered Tee', price: 230000, origPrice: 270000, badge: 'Sale -15%', img: 'IMG/tshirt-07.jpg', sku: 'DTT-TS-07', rating: 4.9, reviews: 145 },
+
+  // HOODIE (7 items)
+  { id: 'hd-01', cat: 'hoodie', sub: 'pullover', name: 'DUETTO Monogram Hoodie', price: 420000, origPrice: 480000, badge: 'Hot', img: 'IMG/hoodie-01.jpg', sku: 'DTT-HD-01', rating: 5.0, reviews: 162 },
+  { id: 'hd-02', cat: 'hoodie', sub: 'pullover', name: 'DUETTO Classic Pullover Hoodie', price: 390000, origPrice: 450000, badge: 'Mới', img: 'IMG/hoodie-02.jpg', sku: 'DTT-HD-02', rating: 4.9, reviews: 138 },
+  { id: 'hd-03', cat: 'hoodie', sub: 'zip', name: 'DUETTO Double-Zip Street Hoodie', price: 450000, origPrice: 520000, badge: 'Bán chạy', img: 'IMG/hoodie-03.jpg', sku: 'DTT-HD-03', rating: 5.0, reviews: 189 },
+  { id: 'hd-04', cat: 'hoodie', sub: 'crop', name: 'DUETTO Crop & Boxy Couple Hoodie', price: 410000, origPrice: 460000, badge: '', img: 'IMG/hoodie-04.jpg', sku: 'DTT-HD-04', rating: 4.8, reviews: 92 },
+  { id: 'hd-05', cat: 'hoodie', sub: 'oversize', name: 'DUETTO Heavyweight Oversized Hoodie', price: 440000, origPrice: 500000, badge: '', img: 'IMG/hoodie-05.jpg', sku: 'DTT-HD-05', rating: 5.0, reviews: 115 },
+  { id: 'hd-06', cat: 'hoodie', sub: 'pullover', name: 'DUETTO "One Vibe" Graphic Hoodie', price: 430000, origPrice: 490000, badge: 'Mới', img: 'IMG/hoodie-06.jpg', sku: 'DTT-HD-06', rating: 4.9, reviews: 88 },
+  { id: 'hd-07', cat: 'hoodie', sub: 'zip', name: 'DUETTO Winter Warmth Fleece Hoodie', price: 400000, origPrice: 470000, badge: 'Sale -15%', img: 'IMG/hoodie-07.jpg', sku: 'DTT-HD-07', rating: 5.0, reviews: 140 },
+
+  // LONGSLEEVE (7 items)
+  { id: 'ls-01', cat: 'longsleeve', sub: 'basic', name: 'DUETTO Essentials Longsleeve', price: 280000, origPrice: 320000, badge: 'Mới', img: 'IMG/longsleeve-01.jpg', sku: 'DTT-LS-01', rating: 4.9, reviews: 114 },
+  { id: 'ls-02', cat: 'longsleeve', sub: 'graphic', name: 'DUETTO Drop-Shoulder Graphic Longsleeve', price: 300000, origPrice: 350000, badge: 'Hot', img: 'IMG/longsleeve-02.jpg', sku: 'DTT-LS-02', rating: 5.0, reviews: 105 },
+  { id: 'ls-03', cat: 'longsleeve', sub: 'stripe', name: 'DUETTO Stripe Street Longsleeve', price: 290000, origPrice: 330000, badge: 'Bán chạy', img: 'IMG/longsleeve-03.jpg', sku: 'DTT-LS-03', rating: 4.9, reviews: 120 },
+  { id: 'ls-04', cat: 'longsleeve', sub: 'basic', name: 'DUETTO Mock Neck Couple Longsleeve', price: 310000, origPrice: 360000, badge: '', img: 'IMG/longsleeve-04.jpg', sku: 'DTT-LS-04', rating: 4.8, reviews: 76 },
+  { id: 'ls-05', cat: 'longsleeve', sub: 'graphic', name: 'DUETTO Cyber Graphic Longsleeve', price: 310000, origPrice: 370000, badge: '', img: 'IMG/longsleeve-05.jpg', sku: 'DTT-LS-05', rating: 4.9, reviews: 85 },
+  { id: 'ls-06', cat: 'longsleeve', sub: 'basic', name: 'DUETTO Minimalist Longsleeve', price: 260000, origPrice: 300000, badge: '', img: 'IMG/longsleeve-06.jpg', sku: 'DTT-LS-06', rating: 4.8, reviews: 69 },
+  { id: 'ls-07', cat: 'longsleeve', sub: 'stripe', name: 'DUETTO Duo Tone Street Longsleeve', price: 270000, origPrice: 320000, badge: 'Sale -15%', img: 'IMG/longsleeve-07.jpg', sku: 'DTT-LS-07', rating: 5.0, reviews: 132 },
+
+  // SWEATER (7 items)
+  { id: 'sw-01', cat: 'sweater', sub: 'knit', name: 'DUETTO Minimal Sweater', price: 360000, origPrice: 420000, badge: 'Bán chạy', img: 'IMG/sweater-01.jpg', sku: 'DTT-SW-01', rating: 5.0, reviews: 150 },
+  { id: 'sw-02', cat: 'sweater', sub: 'knit', name: 'DUETTO Classic Crewneck Sweater', price: 340000, origPrice: 390000, badge: 'Mới', img: 'IMG/sweater-02.jpg', sku: 'DTT-SW-02', rating: 4.9, reviews: 118 },
+  { id: 'sw-03', cat: 'sweater', sub: 'cable', name: 'DUETTO Cable Knit Couple Sweater', price: 390000, origPrice: 460000, badge: 'Hot', img: 'IMG/sweater-03.jpg', sku: 'DTT-SW-03', rating: 5.0, reviews: 165 },
+  { id: 'sw-04', cat: 'sweater', sub: 'crop', name: 'DUETTO Crop Duo Sweater', price: 350000, origPrice: 400000, badge: '', img: 'IMG/sweater-04.jpg', sku: 'DTT-SW-04', rating: 4.8, reviews: 84 },
+  { id: 'sw-05', cat: 'sweater', sub: 'oversize', name: 'DUETTO Oversized Vintage Sweater', price: 380000, origPrice: 440000, badge: '', img: 'IMG/sweater-05.jpg', sku: 'DTT-SW-05', rating: 4.9, reviews: 95 },
+  { id: 'sw-06', cat: 'sweater', sub: 'knit', name: 'DUETTO Ribbed Cuff Couple Sweater', price: 370000, origPrice: 430000, badge: 'Mới', img: 'IMG/sweater-06.jpg', sku: 'DTT-SW-06', rating: 5.0, reviews: 102 },
+  { id: 'sw-07', cat: 'sweater', sub: 'cable', name: 'DUETTO Fleece Cozy Couple Sweater', price: 340000, origPrice: 410000, badge: 'Sale -15%', img: 'IMG/sweater-07.jpg', sku: 'DTT-SW-07', rating: 4.9, reviews: 127 }
+];
+
+var CAT_METAS = {
+  'all': {
+    title: 'TẤT CẢ SẢN PHẨM ĐÔI',
+    desc: 'Khám phá trọn bộ sưu tập áo thun, hoodie, longsleeve và sweater cặp đôi cá nhân hoá từ DUETTO. Chất liệu cao cấp, phong cách độc bản.',
+    badge: 'FULL COLLECTION · 28 MẪU'
+  },
+  't-shirt': {
+    title: 'T-SHIRT ĐÔI (ÁO THUN)',
+    desc: 'Bộ sưu tập áo thun đôi cá nhân hoá 100% Cotton Combed 2 chiều 250gsm, in chuyển nhiệt cao cấp không bong tróc. Form Boxy Unisex chuẩn streetwear.',
+    badge: 'T-SHIRT ĐÔI · TỪ 220.000₫'
+  },
+  'hoodie': {
+    title: 'HOODIE ĐÔI STREETWEAR',
+    desc: 'Hoodie cặp đôi nỉ bông cao cấp 380gsm dày dặn, ấm áp, đứng form. Thiết kế tối giản hiện đại, cùng bạn và người ấy đi qua mọi mùa đông.',
+    badge: 'HOODIE ĐÔI · TỪ 390.000₫'
+  },
+  'longsleeve': {
+    title: 'LONGSLEEVE ĐÔI (TAY DÀI)',
+    desc: 'Áo tay dài đôi thoáng mát, cotton 100% mềm mịn, bo tay dệt tỉ mỉ. Lựa chọn hoàn hảo cho những ngày giao mùa dịu mát.',
+    badge: 'LONGSLEEVE ĐÔI · TỪ 260.000₫'
+  },
+  'sweater': {
+    title: 'SWEATER ĐÔI CAO CẤP',
+    desc: 'Sweater dệt kim và nỉ lót bông mềm mại, ấm cúng. Thiết kế đồng điệu nhưng tôn lên cá tính riêng của cả hai bạn.',
+    badge: 'SWEATER ĐÔI · TỪ 340.000₫'
+  },
+  'sale': {
+    title: 'SALE ĐẶC BIỆT CẶP ĐÔI',
+    desc: 'Ưu đãi hấp dẫn nhất cho các set áo đôi được yêu thích. Số lượng có hạn, freeship toàn quốc kèm quà tặng móc khoá độc quyền.',
+    badge: 'GIẢM ĐẾN 20% · FREESHIP'
+  }
+};
+
+var currentCat = 'all';
+var currentSub = 'all';
+var currentPrice = 'all';
+var currentSize = 'all';
+var currentSort = 'featured';
+
+var activeDetailProduct = null;
+var activeColor = 'Đen Classic';
+var activeSize = 'M';
+var detailQty = 1;
+
+/* ── VIEW SWITCHER ─────────────────────────── */
+function showHomeView(updateHash) {
+  document.getElementById('home-view').style.display = 'block';
+  document.getElementById('collection-view').style.display = 'none';
+  if (updateHash !== false) {
+    history.pushState(null, '', window.location.pathname);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCollection(cat, sub, updateHash) {
+  cat = cat || 'all';
+  sub = sub || 'all';
+  currentCat = cat;
+  currentSub = sub;
+
+  document.getElementById('home-view').style.display = 'none';
+  document.getElementById('collection-view').style.display = 'block';
+
+  // Update tabs
+  document.querySelectorAll('.col-tab-pill').forEach(function(pill) {
+    if (pill.getAttribute('data-cat') === cat) pill.classList.add('is-active');
+    else pill.classList.remove('is-active');
+  });
+
+  // Update header meta
+  var meta = CAT_METAS[cat] || CAT_METAS['all'];
+  document.getElementById('col-hero-title').textContent = meta.title;
+  document.getElementById('col-hero-desc').textContent = meta.desc;
+  document.getElementById('col-hero-badge').textContent = meta.badge;
+  document.getElementById('col-crumb-current').textContent = meta.title;
+
+  // Build subcategory filter options
+  buildSubcategoryOptions(cat, sub);
+
+  // Apply filters and render
+  renderCollection();
+
+  if (updateHash !== false) {
+    window.location.hash = 'collection?cat=' + cat + (sub !== 'all' ? '&sub=' + sub : '');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildSubcategoryOptions(cat, selectedSub) {
+  var sel = document.getElementById('filter-sub');
+  sel.innerHTML = '<option value="all">Tất cả phân loại</option>';
+
+  var subs = [];
+  if (cat === 't-shirt') {
+    subs = [
+      { val: 'basic', label: 'Áo thun basic đôi' },
+      { val: 'graphic', label: 'Áo thun graphic đôi' },
+      { val: 'oversize', label: 'Áo thun oversize đôi' },
+      { val: 'tiedye', label: 'Áo thun tie-dye đôi' }
+    ];
+  } else if (cat === 'hoodie') {
+    subs = [
+      { val: 'pullover', label: 'Hoodie pullover đôi' },
+      { val: 'zip', label: 'Hoodie zip đôi' },
+      { val: 'crop', label: 'Hoodie crop đôi' },
+      { val: 'oversize', label: 'Hoodie oversized đôi' }
+    ];
+  } else if (cat === 'longsleeve') {
+    subs = [
+      { val: 'basic', label: 'Longsleeve basic đôi' },
+      { val: 'graphic', label: 'Longsleeve graphic đôi' },
+      { val: 'stripe', label: 'Longsleeve stripe đôi' }
+    ];
+  } else if (cat === 'sweater') {
+    subs = [
+      { val: 'knit', label: 'Sweater knit đôi' },
+      { val: 'crop', label: 'Sweater crop đôi' },
+      { val: 'cable', label: 'Sweater cable knit đôi' },
+      { val: 'oversize', label: 'Sweater oversized đôi' }
+    ];
+  }
+
+  subs.forEach(function(s) {
+    var opt = document.createElement('option');
+    opt.value = s.val;
+    opt.textContent = s.label;
+    if (s.val === selectedSub) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function onFilterChange() {
+  currentSub = document.getElementById('filter-sub').value;
+  currentPrice = document.getElementById('filter-price').value;
+  currentSize = document.getElementById('filter-size').value;
+  currentSort = document.getElementById('filter-sort').value;
+  renderCollection();
+}
+
+function resetFilters() {
+  document.getElementById('filter-sub').value = 'all';
+  document.getElementById('filter-price').value = 'all';
+  document.getElementById('filter-size').value = 'all';
+  document.getElementById('filter-sort').value = 'featured';
+  currentSub = 'all';
+  currentPrice = 'all';
+  currentSize = 'all';
+  currentSort = 'featured';
+  renderCollection();
+}
+
+function renderCollection() {
+  var list = PRODUCTS.slice();
+
+  // Filter by category
+  if (currentCat !== 'all' && currentCat !== 'sale') {
+    list = list.filter(function(p){ return p.cat === currentCat; });
+  } else if (currentCat === 'sale') {
+    list = list.filter(function(p){ return p.badge.indexOf('Sale') >= 0 || p.origPrice > p.price; });
+  }
+
+  // Filter by subcategory
+  if (currentSub !== 'all') {
+    if (currentSub === 'new') {
+      list = list.filter(function(p){ return p.badge === 'Mới'; });
+    } else if (currentSub === 'bestseller') {
+      list = list.filter(function(p){ return p.badge === 'Bán chạy' || p.badge === 'Hot'; });
+    } else if (currentSub === 'sale') {
+      list = list.filter(function(p){ return p.badge.indexOf('Sale') >= 0; });
+    } else if (currentSub === 'combo') {
+      // Just take top products as representative combo
+      list = list.slice(0, 3);
+    } else {
+      list = list.filter(function(p){ return p.sub === currentSub; });
+    }
+  }
+
+  // Filter by price
+  if (currentPrice === 'under-300') {
+    list = list.filter(function(p){ return p.price < 300000; });
+  } else if (currentPrice === '300-400') {
+    list = list.filter(function(p){ return p.price >= 300000 && p.price <= 400000; });
+  } else if (currentPrice === 'over-400') {
+    list = list.filter(function(p){ return p.price > 400000; });
+  }
+
+  // Sort
+  if (currentSort === 'newest') {
+    list.sort(function(a, b){ return (b.badge === 'Mới' ? 1 : 0) - (a.badge === 'Mới' ? 1 : 0); });
+  } else if (currentSort === 'price-asc') {
+    list.sort(function(a, b){ return a.price - b.price; });
+  } else if (currentSort === 'price-desc') {
+    list.sort(function(a, b){ return b.price - a.price; });
+  }
+
+  // Enforce constraint: Max 7 products if specific category
+  if (currentCat !== 'all' && list.length > 7) {
+    list = list.slice(0, 7);
+  }
+
+  // Update counter
+  document.getElementById('col-stat-count').textContent = list.length;
+  document.getElementById('col-item-counter').textContent = 'Đang hiển thị ' + list.length + ' sản phẩm đôi';
+
+  var grid = document.getElementById('col-products-grid');
+  var empty = document.getElementById('col-empty');
+
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = list.map(function(p) {
+    var badgeHtml = '';
+    if (p.badge) {
+      var bClass = 'col-badge';
+      if (p.badge === 'Hot') bClass += ' hot';
+      else if (p.badge.indexOf('Sale') >= 0) bClass += ' sale';
+      else if (p.badge === 'Bán chạy') bClass += ' best';
+      badgeHtml = '<span class="' + bClass + '">' + p.badge + '</span>';
+    }
+
+    return '<div class="col-card">' +
+      '<div class="col-card-media" onclick="openProductDetail(\'' + p.id + '\')" style="cursor:pointer">' +
+        badgeHtml +
+        '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+      '</div>' +
+      '<div class="col-card-body">' +
+        '<div class="col-card-meta">' +
+          '<div class="col-card-colors">' +
+            '<span class="col-dot" style="background:#111" title="Đen"></span>' +
+            '<span class="col-dot" style="background:#FAF8F5" title="Trắng Sữa"></span>' +
+            '<span class="col-dot" style="background:#8C8885" title="Xám Tiêu"></span>' +
+            '<span class="col-dot" style="background:#5C4838" title="Nâu Mocha"></span>' +
+          '</div>' +
+          '<div class="col-card-sizes">S · M · L · XL</div>' +
+        '</div>' +
+        '<h3 class="col-card-title" onclick="openProductDetail(\'' + p.id + '\')">' + p.name + '</h3>' +
+        '<div class="col-card-price-row">' +
+          '<span class="col-price-new">' + p.price.toLocaleString('vi-VN') + '₫</span>' +
+          (p.origPrice ? '<del class="col-price-old">' + p.origPrice.toLocaleString('vi-VN') + '₫</del>' : '') +
+          '<span class="col-price-unit">/ cặp</span>' +
+        '</div>' +
+        '<div class="col-card-actions">' +
+          '<button class="btn-col-detail" onclick="openProductDetail(\'' + p.id + '\')">Xem chi tiết</button>' +
+          '<button class="btn-col-add" onclick="addToCart(\'' + p.name.replace(/'/g, "\\'") + '\', ' + p.price + ', \'' + p.img + '\')">+ Thêm giỏ</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  // Re-hook image placeholder for any newly added img tags
+  hookImagePlaceholders();
+}
+
+function hookImagePlaceholders() {
+  document.querySelectorAll('img[src^="IMG/"]').forEach(function(img) {
+    if (img.getAttribute('data-error-hooked')) return;
+    img.setAttribute('data-error-hooked', 'true');
+    img.addEventListener('error', function() {
+      var wrap = this.parentElement;
+      if (!wrap) return;
+      this.style.display = 'none';
+      if (wrap.querySelector('.img-placeholder-label')) return;
+      wrap.classList.add('img-placeholder-box');
+      var label = document.createElement('div');
+      label.className = 'img-placeholder-label';
+      label.textContent = this.getAttribute('src');
+      wrap.appendChild(label);
+    });
+  });
+}
+
+/* ── PRODUCT DETAIL MODAL (FULL SPECS) ────── */
+function openProductDetail(id) {
+  var p = PRODUCTS.find(function(item){ return item.id === id; });
+  if (!p) return;
+  activeDetailProduct = p;
+  activeColor = 'Đen Classic';
+  activeSize = 'M';
+  detailQty = 1;
+
+  document.getElementById('detail-title').textContent = p.name;
+  document.getElementById('detail-sku').textContent = 'Mã: ' + p.sku;
+  document.getElementById('detail-price').textContent = p.price.toLocaleString('vi-VN') + '₫';
+  document.getElementById('detail-price-old').textContent = p.origPrice.toLocaleString('vi-VN') + '₫';
+  var pct = Math.round((1 - p.price / p.origPrice) * 100);
+  document.getElementById('detail-discount').textContent = '-' + pct + '%';
+  document.getElementById('detail-rating-num').textContent = p.rating.toFixed(1);
+  document.getElementById('detail-reviews-num').textContent = p.reviews;
+
+  var b = document.getElementById('detail-badge');
+  if (p.badge) {
+    b.textContent = p.badge;
+    b.style.display = 'inline-block';
+  } else {
+    b.style.display = 'none';
+  }
+
+  // Images
+  var mainImg = document.getElementById('detail-img');
+  mainImg.src = p.img;
+  mainImg.alt = p.name;
+  mainImg.style.display = 'block';
+
+  var box = document.getElementById('detail-main-img-box');
+  var oldLbl = box.querySelector('.img-placeholder-label');
+  if (oldLbl) oldLbl.remove();
+  box.classList.remove('img-placeholder-box');
+
+  document.getElementById('detail-thumb-1').src = p.img;
+  document.getElementById('detail-thumb-2').src = p.img;
+  document.getElementById('detail-thumb-btn-1').classList.add('is-active');
+  document.getElementById('detail-thumb-btn-2').classList.remove('is-active');
+
+  // Reset swatches
+  document.querySelectorAll('.color-swatch').forEach(function(sw, idx){
+    if (idx === 0) sw.classList.add('is-active');
+    else sw.classList.remove('is-active');
+  });
+  document.getElementById('detail-color-selected').textContent = 'Đen Classic';
+
+  // Reset sizes
+  document.querySelectorAll('.size-pill').forEach(function(sp){
+    if (sp.getAttribute('data-size') === 'M') sp.classList.add('is-active');
+    else sp.classList.remove('is-active');
+  });
+
+  document.getElementById('detail-qty-num').textContent = '1';
+
+  document.getElementById('product-detail-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  hookImagePlaceholders();
+}
+
+function closeProductDetail(e) {
+  if (e && e.target && e.target !== document.getElementById('product-detail-modal') && !e.target.classList.contains('detail-modal-close')) {
+    return;
+  }
+  document.getElementById('product-detail-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function switchDetailThumb(idx) {
+  document.getElementById('detail-thumb-btn-1').classList.toggle('is-active', idx === 0);
+  document.getElementById('detail-thumb-btn-2').classList.toggle('is-active', idx === 1);
+}
+
+function selectColor(btn) {
+  document.querySelectorAll('.color-swatch').forEach(function(b){ b.classList.remove('is-active'); });
+  btn.classList.add('is-active');
+  activeColor = btn.getAttribute('data-color');
+  document.getElementById('detail-color-selected').textContent = activeColor;
+}
+
+function selectSize(btn) {
+  document.querySelectorAll('.size-pill').forEach(function(b){ b.classList.remove('is-active'); });
+  btn.classList.add('is-active');
+  activeSize = btn.getAttribute('data-size');
+}
+
+function changeDetailQty(delta) {
+  detailQty += delta;
+  if (detailQty < 1) detailQty = 1;
+  document.getElementById('detail-qty-num').textContent = detailQty;
+}
+
+function addCurrentDetailToCart() {
+  if (!activeDetailProduct) return;
+  var fullName = activeDetailProduct.name + ' (' + activeColor + ' / Size ' + activeSize + ')';
+  for (var i = 0; i < detailQty; i++) {
+    addToCart(fullName, activeDetailProduct.price, activeDetailProduct.img);
+  }
+  closeProductDetail();
+}
+
+function buyCurrentDetailNow() {
+  if (!activeDetailProduct) return;
+  addCurrentDetailToCart();
+  setTimeout(function() {
+    handleCheckout();
+  }, 300);
+}
+
+/* ── SIZE GUIDE MODAL ───────────────────────── */
+function openSizeGuideModal() {
+  document.getElementById('size-guide-modal').classList.add('open');
+}
+function closeSizeGuideModal() {
+  document.getElementById('size-guide-modal').classList.remove('open');
+}
+
+/* ── CONTACT MODAL ──────────────────────────── */
+function openContactModal() {
+  document.getElementById('contact-modal').classList.add('open');
+}
+function closeContactModal() {
+  document.getElementById('contact-modal').classList.remove('open');
+}
+
+/* ── CHECKOUT UPDATE ────────────────────────── */
+function handleCheckout() {
+  if (cart.length === 0) {
+    showToast('⚠ Giỏ hàng đang trống!');
+    return;
+  }
+  closeCart();
+  showModal(
+    'XÁC NHẬN ĐƠN HÀNG DUETTO',
+    '🎉 Cảm ơn hai bạn đã chọn DUETTO để đồng điệu phong cách!\n\n' +
+    'Để chốt size, kiểm tra ưu đãi Freeship và nhận bản phối demo cá nhân hoá miễn phí, vui lòng nhắn tin trực tiếp qua:\n\n' +
+    '👉 Facebook: https://www.facebook.com/nguyen.son.940/\n' +
+    '👉 Instagram: https://www.instagram.com/ng.sok31_/\n' +
+    '👉 TikTok: https://www.tiktok.com/@ng.sok31_\n\n' +
+    'Đội ngũ DUETTO sẵn sàng hỗ trợ tư vấn trong vòng 15 phút!'
+  );
+}
+
+/* ── HASH ROUTING ───────────────────────────── */
+window.addEventListener('hashchange', checkHashRoute);
+function checkHashRoute() {
+  var h = window.location.hash || '';
+  if (h.indexOf('#collection') === 0) {
+    var q = h.split('?')[1] || '';
+    var params = new URLSearchParams(q);
+    var cat = params.get('cat') || 'all';
+    var sub = params.get('sub') || 'all';
+    openCollection(cat, sub, false);
+  } else if (h === '' || h === '#home') {
+    showHomeView(false);
+  }
+}
+
+// Initial check on page load
+document.addEventListener('DOMContentLoaded', function() {
+  hookImagePlaceholders();
+  if (window.location.hash && window.location.hash.indexOf('#collection') === 0) {
+    checkHashRoute();
+  }
+});
+</script>
+</body>
+</html>
