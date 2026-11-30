@@ -1,0 +1,213 @@
+
+/* DUETTO - CSS dùng chung cho các trang bổ sung */
+
+.inner-page {
+    padding: 0;
+    min-height: 60vh;
+    background: #F7F4EF;
+}
+
+.inner-breadcrumb {
+    padding: 24px 0;
+    font-size: 13px;
+    color: #6B6565;
+}
+
+.inner-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.inner-heading {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.inner-eyebrow {
+    font-family: var(--f-head);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #94765D;
+    margin-bottom: 15px;
+}
+
+.inner-heading h1 {
+    font-family: var(--f-head);
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.inner-heading p {
+    max-width: 650px;
+    margin: auto;
+    color: #6B6565;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.inner-section {
+    padding: 70px 0;
+}
+
+.inner-section h2 {
+    font-family: var(--f-head);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    line-height: 1.1;
+}
+
+.inner-section p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    color: #6B6565;
+}
+
+.inner-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.inner-photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #EDEAE4;
+}
+
+.inner-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.inner-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.inner-card {
+    background: #FFFFFF;
+    padding: 35px;
+    border: 1px solid rgba(12,12,12,.09);
+}
+
+.inner-card h3 {
+    font-family: var(--f-head);
+    font-size: 26px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.inner-dark {
+    background: #0C0C0C;
+    color: #F7F4EF;
+}
+
+.inner-dark p {
+    color: #C9C5BE;
+}
+
+.inner-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    background: #0C0C0C;
+    color: #F7F4EF;
+    font-family: var(--f-head);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    transition: opacity .2s;
+    cursor: pointer;
+}
+
+.inner-button:hover {
+    opacity: .8;
+}
+
+.inner-dark .inner-button {
+    background: #F7F4EF;
+    color: #0C0C0C;
+}
+
+.inner-center {
+    text-align: center;
+}
+
+.inner-form {
+    background: white;
+    padding: 35px;
+}
+
+.inner-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.inner-form input,
+.inner-form textarea,
+.inner-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DAD5CD;
+    background: #F7F4EF;
+    font: inherit;
+    margin-bottom: 20px;
+    border-radius: 3px;
+}
+
+.inner-form textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.inner-contact-link {
+    display: block;
+    padding: 18px 0;
+    border-bottom: 1px solid #DAD5CD;
+    font-size: 16px;
+}
+
+.inner-contact-link:hover {
+    color: #94765D;
+}
+
+.inner-note {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+@media (max-width: 768px) {
+    .inner-split,
+    .inner-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .inner-section {
+        padding: 40px 0;
+    }
+
+    .inner-card,
+    .inner-form {
+        padding: 24px;
+    }
+
+    .inner-heading {
+        padding: 30px 0;
+    }
+}
