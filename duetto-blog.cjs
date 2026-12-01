@@ -1,6 +1,6 @@
 // Run in repository root: node duetto-blog.cjs
 const fs=require('node:fs'),path=require('node:path');
-const BASE='https://4cdbc2026-art.github.io/duetto/'; // change if your public URL has changed
+const BASE='https://duettostore.github.io/duetto/'; // change if your public URL has changed
 const read=f=>fs.existsSync(f)?fs.readFileSync(f,'utf8'):'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(!read('index.html')||!read('CSS/catalog.css')||!read('collection.html')||!read('cart.html'))throw Error('Open DUETTO repository after commerce step.');

@@ -1,5 +1,5 @@
 const fs=require('node:fs'), path=require('node:path');
-const BASE='https://4cdbc2026-art.github.io/duetto/';
+const BASE='https://duettostore.github.io/duetto/';
 const read=f=>fs.existsSync(f)?fs.readFileSync(f,'utf8'):'';
 if(!read('index.html').includes('DUETTO')||!read('CSS/layout.css')) throw Error('Run in DUETTO root after layout upgrade.');
 const apply=process.argv.includes('--apply');

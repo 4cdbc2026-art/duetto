@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = process.cwd();
 const read = p => fs.existsSync(p) ? fs.readFileSync(p,'utf8') : '';
-const base = 'https://4cdbc2026-art.github.io/duetto/';
+const base = 'https://duettostore.github.io/duetto/';
 const files = ['index.html','collection.html','JS/main.js'];
 if (!fs.existsSync('index.html') || !fs.existsSync('collection.html') || !fs.existsSync('CSS/style.css')) throw Error('Open the DUETTO repository folder first.');
 const source = ['collection.html','JS/main.js','index.html'].map(read).map(s=>s.match(/\b(?:var|let|const)\s+PRODUCTS\s*=\s*(\[[\s\S]*?\])\s*;/)).find(Boolean);
