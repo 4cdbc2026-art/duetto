@@ -1,1 +1,23 @@
 .db-intro{text-align:center;padding:32px 0}.db-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.db-card{background:white;padding:16px;border:1px solid #ded8ce}.db-card img{width:100%;aspect-ratio:4/3;object-fit:cover}.db-card h2{font-size:26px}.db-card a{text-decoration:none}.db-card a:hover{text-decoration:underline}.db-article{max-width:780px;margin:0 auto 60px}.db-article p{line-height:1.85}.db-cover{width:100%;max-height:520px;object-fit:contain;background:#edeae4}.db-toc{padding:20px;background:#edeae4}.db-article section{scroll-margin-top:120px;padding:18px 0}.db-article h2{font-size:32px}@media(max-width:800px){.db-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}@media(max-width:480px){.db-grid{grid-template-columns:1fr}}
+/* DUETTO ARTICLE V3 START */
+.db-article {overflow-wrap: anywhere; min-width: 0;}
+.db-article[data-duetto-article] h1 {line-height:1.15; margin-bottom:16px; overflow-wrap:anywhere;}
+.db-article[data-duetto-article] p {line-height:1.85; margin:0 0 16px;}
+.db-article[data-duetto-article] h2 {line-height:1.25; margin:12px 0 16px;}
+.db-article[data-duetto-article] h3 {font-size:clamp(19px,2.5vw,24px); line-height:1.35; margin:20px 0 10px;}
+.db-article[data-duetto-article] .db-cover {display:block; margin:20px 0 24px;}
+.db-article[data-duetto-article] .db-toc {margin:24px 0; border:1px solid #ded8ce;}
+.db-article[data-duetto-article] .db-toc ol {padding-inline-start:24px; margin:12px 0 0;}
+.db-article[data-duetto-article] .db-toc li {margin:8px 0;}
+.db-article[data-duetto-article] a:not(.dc-btn) {text-decoration:underline; text-underline-offset:3px;}
+.db-article[data-duetto-article] a:focus-visible {outline:2px solid currentColor; outline-offset:4px;}
+.db-article[data-duetto-article] section[id], .db-article[data-duetto-article] h3[id] {scroll-margin-top:140px;}
+.db-article[data-duetto-article] strong {font-weight:700;}
+.db-article[data-duetto-article] em {font-style:italic;}
+.db-article[data-duetto-article] u {text-underline-offset:3px;}
+.db-article[data-duetto-article] figure {margin:24px 0;}
+.db-article[data-duetto-article] figure img {display:block; max-width:100%; height:auto; margin:auto;}
+.db-article[data-duetto-article] figcaption {font-size:14px; line-height:1.5; text-align:center; margin-top:8px;}
+.db-article[data-duetto-article] section ul, .db-article[data-duetto-article] section ol {padding-inline-start:24px; line-height:1.8; margin:12px 0;}
+@media(max-width:600px){.db-article[data-duetto-article] h2{font-size:25px;} .db-article[data-duetto-article] .db-toc{padding:16px;} .db-article[data-duetto-article] section{padding:12px 0;}}
+/* DUETTO ARTICLE V3 END */
